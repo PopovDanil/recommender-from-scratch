@@ -21,8 +21,12 @@ not part of the prespecified four-test family.
 - BPR triplets: one negative per positive training interaction per epoch.
 - Realized explicit-negative proportions are reported in the tables; fallback users
   lower them slightly relative to the target.
-- All models use embedding dimension 64, learning rate 1e-3, L2 penalty 1e-5,
-  batch size 8,192, at most 100 epochs and early stopping with patience 10.
+- The controlled comparison uses embedding dimension 64, learning rate 1e-3, L2
+  penalty 1e-5, batch size 8,192, at most 100 epochs and early stopping with
+  patience 10 for all models.
+- The separate fair-tuning comparison uses the predeclared search in
+  [tuning-spec.md](tuning-spec.md): 9 learning-rate/L2 candidates on tuning seeds
+  1001 and 1002, a full 100-epoch budget per trial and validation-only selection.
 - The corrected family applies L2 to the initial trainable embeddings. The legacy
   LightGCN ablation applies the same L2 coefficient to propagated embeddings and is
   reported separately.
@@ -111,6 +115,36 @@ The L2 target has no material effect: corrected and legacy LightGCN are
 statistically indistinguishable at every negative proportion. The graph-effect
 conclusion above therefore rests on the corrected initial-L2 comparison, not on the
 legacy ablation.
+
+## Fair-tuning comparison
+
+The controlled comparison above fixes the same hyperparameters for both models. A
+separate, predeclared search asks what each model reaches after its own validation
+tuning. MF and LightGCN each receive 18 validation trials (9 learning-rate/L2
+candidates on tuning seeds 1001 and 1002), the same full 100-epoch budget and
+validation-only selection on NDCG@20. The specification and every attempted trial
+are in [tuning-spec.md](tuning-spec.md) and [tuning-results.md](tuning-results.md).
+
+Selected configurations:
+
+| Model | Learning rate | L2 | Validation NDCG@20 |
+| --- | ---: | ---: | ---: |
+| MF + BPR | 5e-4 | 1e-3 | 0.1752 ± 0.0012 |
+| LightGCN + BPR | 1e-3 | 1e-3 | 0.1834 ± 0.0002 |
+
+The selected configurations were retrained for seeds 42, 43 and 44 and evaluated on
+test once:
+
+| Comparison | MF test NDCG@20 | LightGCN test NDCG@20 |
+| --- | ---: | ---: |
+| Controlled (LR 1e-3, L2 1e-5) | 0.1902 | 0.1951 |
+| Fair tuning (selected per model) | 0.1926 ± 0.0015 | 0.1977 ± 0.0004 |
+
+Paired tuned LightGCN minus tuned MF on test NDCG@20 is +0.0052, 95% paired
+bootstrap CI [+0.0014, +0.0089], Wilcoxon p = 0.00019. Tuning raises both models by
+roughly 0.002–0.003 NDCG@20 and leaves the ranking unchanged. This section answers
+the equal-budget tuning question; the controlled comparison remains the basis for
+attributing an effect to graph propagation.
 
 ## Sensitivity: 25% explicit negatives
 

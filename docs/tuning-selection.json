@@ -1,0 +1,265 @@
+{
+  "spec": {
+    "models": [
+      "mf_bpr",
+      "lightgcn_bpr"
+    ],
+    "tuning_seeds": [
+      1001,
+      1002
+    ],
+    "learning_rates": [
+      0.001,
+      0.0005,
+      0.0001
+    ],
+    "l2_coefficients": [
+      1e-05,
+      0.0001,
+      0.001
+    ],
+    "explicit_negative_proportion": 0.0,
+    "embedding_dim": 64,
+    "n_layers": 2,
+    "batch_size": 8192,
+    "epochs": 100,
+    "patience": 100,
+    "regularization_on": "initial"
+  },
+  "ledger": "runs/tuning/ledger.json",
+  "provenance": {
+    "git_commit": "940570e1a9f4000e2fbb2ddbdebb8d9cee297868",
+    "manifest_sha256": "b124044c533dd528894d87d5f45114263cd15c71c007560fb513e4c1c05eddd4",
+    "data_sha256": {
+      "train.csv": "3799531d49738a63210462f09cff9cf5fb17de78f137782781118a55a82dced1",
+      "validation.csv": "b22146e04a2f107ae7d85ab14a4b03ae44f82d8c6871f317d87527e0888ebba1",
+      "test.csv": "97c6d50120b41696b9c66b9decea731c8cf6a899fbd1bf4fe728d7ee98f6fd38",
+      "catalog.csv": "76e8002438391008005b6830fffbac97ebe234b302e307ee4a2997f974f23c70"
+    }
+  },
+  "aggregates": {
+    "mf_bpr": [
+      {
+        "learning_rate": 0.001,
+        "regularization": 1e-05,
+        "mean_validation_ndcg@20": 0.17306273435252634,
+        "std_validation_ndcg@20": 0.0005131814706154394,
+        "seeds": [
+          1001,
+          1002
+        ]
+      },
+      {
+        "learning_rate": 0.001,
+        "regularization": 0.0001,
+        "mean_validation_ndcg@20": 0.17310074030201558,
+        "std_validation_ndcg@20": 0.0003556902516134097,
+        "seeds": [
+          1001,
+          1002
+        ]
+      },
+      {
+        "learning_rate": 0.001,
+        "regularization": 0.001,
+        "mean_validation_ndcg@20": 0.17376626628037184,
+        "std_validation_ndcg@20": 0.0006602370577687222,
+        "seeds": [
+          1001,
+          1002
+        ]
+      },
+      {
+        "learning_rate": 0.0005,
+        "regularization": 1e-05,
+        "mean_validation_ndcg@20": 0.17423829620775394,
+        "std_validation_ndcg@20": 0.0007772203662275428,
+        "seeds": [
+          1001,
+          1002
+        ]
+      },
+      {
+        "learning_rate": 0.0005,
+        "regularization": 0.0001,
+        "mean_validation_ndcg@20": 0.17419868227696625,
+        "std_validation_ndcg@20": 0.0012458302600720722,
+        "seeds": [
+          1001,
+          1002
+        ]
+      },
+      {
+        "learning_rate": 0.0005,
+        "regularization": 0.001,
+        "mean_validation_ndcg@20": 0.1751840650432393,
+        "std_validation_ndcg@20": 0.0012377908505120311,
+        "seeds": [
+          1001,
+          1002
+        ]
+      },
+      {
+        "learning_rate": 0.0001,
+        "regularization": 1e-05,
+        "mean_validation_ndcg@20": 0.1418140179930989,
+        "std_validation_ndcg@20": 0.0015601938142778963,
+        "seeds": [
+          1001,
+          1002
+        ]
+      },
+      {
+        "learning_rate": 0.0001,
+        "regularization": 0.0001,
+        "mean_validation_ndcg@20": 0.1418581203907679,
+        "std_validation_ndcg@20": 0.0015297708957078373,
+        "seeds": [
+          1001,
+          1002
+        ]
+      },
+      {
+        "learning_rate": 0.0001,
+        "regularization": 0.001,
+        "mean_validation_ndcg@20": 0.14230936655787982,
+        "std_validation_ndcg@20": 0.0014143024731590526,
+        "seeds": [
+          1001,
+          1002
+        ]
+      }
+    ],
+    "lightgcn_bpr": [
+      {
+        "learning_rate": 0.001,
+        "regularization": 1e-05,
+        "mean_validation_ndcg@20": 0.18070146654168323,
+        "std_validation_ndcg@20": 0.0004853587221441625,
+        "seeds": [
+          1001,
+          1002
+        ]
+      },
+      {
+        "learning_rate": 0.001,
+        "regularization": 0.0001,
+        "mean_validation_ndcg@20": 0.18079779671787627,
+        "std_validation_ndcg@20": 0.0002878986390817086,
+        "seeds": [
+          1001,
+          1002
+        ]
+      },
+      {
+        "learning_rate": 0.001,
+        "regularization": 0.001,
+        "mean_validation_ndcg@20": 0.1834213508752665,
+        "std_validation_ndcg@20": 0.00019054719745070323,
+        "seeds": [
+          1001,
+          1002
+        ]
+      },
+      {
+        "learning_rate": 0.0005,
+        "regularization": 1e-05,
+        "mean_validation_ndcg@20": 0.1767822730535477,
+        "std_validation_ndcg@20": 0.0004976363755059564,
+        "seeds": [
+          1001,
+          1002
+        ]
+      },
+      {
+        "learning_rate": 0.0005,
+        "regularization": 0.0001,
+        "mean_validation_ndcg@20": 0.17660239633825559,
+        "std_validation_ndcg@20": 7.209310106411952e-05,
+        "seeds": [
+          1001,
+          1002
+        ]
+      },
+      {
+        "learning_rate": 0.0005,
+        "regularization": 0.001,
+        "mean_validation_ndcg@20": 0.1771941190081458,
+        "std_validation_ndcg@20": 0.0004589552065178031,
+        "seeds": [
+          1001,
+          1002
+        ]
+      },
+      {
+        "learning_rate": 0.0001,
+        "regularization": 1e-05,
+        "mean_validation_ndcg@20": 0.14541797877911333,
+        "std_validation_ndcg@20": 0.000878385272343657,
+        "seeds": [
+          1001,
+          1002
+        ]
+      },
+      {
+        "learning_rate": 0.0001,
+        "regularization": 0.0001,
+        "mean_validation_ndcg@20": 0.14544528101319457,
+        "std_validation_ndcg@20": 0.0008424936146583817,
+        "seeds": [
+          1001,
+          1002
+        ]
+      },
+      {
+        "learning_rate": 0.0001,
+        "regularization": 0.001,
+        "mean_validation_ndcg@20": 0.14547878751932636,
+        "std_validation_ndcg@20": 0.0007846753901377265,
+        "seeds": [
+          1001,
+          1002
+        ]
+      }
+    ]
+  },
+  "incomplete_candidates": {
+    "mf_bpr": [],
+    "lightgcn_bpr": []
+  },
+  "selected": {
+    "mf_bpr": {
+      "learning_rate": 0.0005,
+      "regularization": 0.001,
+      "mean_validation_ndcg@20": 0.1751840650432393,
+      "std_validation_ndcg@20": 0.0012377908505120311,
+      "final_train_commands": [
+        "uv run python -m scripts.train --model mf_bpr --explicit-negative-proportion 0.0 --seed 42 --learning-rate 0.0005 --regularization 0.001 --embedding-dim 64 --n-layers 2 --batch-size 8192 --epochs 100 --patience 100 --regularization-on initial --output-dir runs/tuned/mf_bpr_tuned_p0/seed_42",
+        "uv run python -m scripts.train --model mf_bpr --explicit-negative-proportion 0.0 --seed 43 --learning-rate 0.0005 --regularization 0.001 --embedding-dim 64 --n-layers 2 --batch-size 8192 --epochs 100 --patience 100 --regularization-on initial --output-dir runs/tuned/mf_bpr_tuned_p0/seed_43",
+        "uv run python -m scripts.train --model mf_bpr --explicit-negative-proportion 0.0 --seed 44 --learning-rate 0.0005 --regularization 0.001 --embedding-dim 64 --n-layers 2 --batch-size 8192 --epochs 100 --patience 100 --regularization-on initial --output-dir runs/tuned/mf_bpr_tuned_p0/seed_44"
+      ],
+      "final_evaluate_commands": [
+        "uv run python -m scripts.evaluate_checkpoint --run-dir runs/tuned/mf_bpr_tuned_p0/seed_42",
+        "uv run python -m scripts.evaluate_checkpoint --run-dir runs/tuned/mf_bpr_tuned_p0/seed_43",
+        "uv run python -m scripts.evaluate_checkpoint --run-dir runs/tuned/mf_bpr_tuned_p0/seed_44"
+      ]
+    },
+    "lightgcn_bpr": {
+      "learning_rate": 0.001,
+      "regularization": 0.001,
+      "mean_validation_ndcg@20": 0.1834213508752665,
+      "std_validation_ndcg@20": 0.00019054719745070323,
+      "final_train_commands": [
+        "uv run python -m scripts.train --model lightgcn_bpr --explicit-negative-proportion 0.0 --seed 42 --learning-rate 0.001 --regularization 0.001 --embedding-dim 64 --n-layers 2 --batch-size 8192 --epochs 100 --patience 100 --regularization-on initial --output-dir runs/tuned/lightgcn_bpr_tuned_p0/seed_42",
+        "uv run python -m scripts.train --model lightgcn_bpr --explicit-negative-proportion 0.0 --seed 43 --learning-rate 0.001 --regularization 0.001 --embedding-dim 64 --n-layers 2 --batch-size 8192 --epochs 100 --patience 100 --regularization-on initial --output-dir runs/tuned/lightgcn_bpr_tuned_p0/seed_43",
+        "uv run python -m scripts.train --model lightgcn_bpr --explicit-negative-proportion 0.0 --seed 44 --learning-rate 0.001 --regularization 0.001 --embedding-dim 64 --n-layers 2 --batch-size 8192 --epochs 100 --patience 100 --regularization-on initial --output-dir runs/tuned/lightgcn_bpr_tuned_p0/seed_44"
+      ],
+      "final_evaluate_commands": [
+        "uv run python -m scripts.evaluate_checkpoint --run-dir runs/tuned/lightgcn_bpr_tuned_p0/seed_42",
+        "uv run python -m scripts.evaluate_checkpoint --run-dir runs/tuned/lightgcn_bpr_tuned_p0/seed_43",
+        "uv run python -m scripts.evaluate_checkpoint --run-dir runs/tuned/lightgcn_bpr_tuned_p0/seed_44"
+      ]
+    }
+  },
+  "failed_trials": []
+}
