@@ -6,6 +6,11 @@ seed-averaged user metrics, 10,000 paired bootstrap resamples and a two-sided
 Wilcoxon signed-rank test followed by Holm correction for the four confirmatory
 comparisons. The 25% conditions are sensitivity analyses, and comparisons
 involving the LightGCN++ extension are exploratory.
+
+``--include-legacy`` adds the propagated-embedding-L2 LightGCN family from
+``runs/issue6_legacy``. Those runs are diagnostic: they are not part of the
+prespecified Holm family and are reported separately from the corrected
+initial-L2 models.
 """
 
 import argparse
@@ -18,7 +23,7 @@ from typing import Any, cast
 import numpy as np
 import pandas as pd
 from src.evaluation.paired import exact_users
-from src.experiments import Experiment, experiment_grid
+from src.experiments import EXPLICIT_NEGATIVE_PROPORTIONS, SEEDS, experiment_grid
 
 ROOT = Path(__file__).resolve().parents[1]
 METRICS = ("recall@10", "recall@20", "ndcg@10", "ndcg@20")
@@ -35,6 +40,16 @@ class Comparison:
     right: str
 
 
+@dataclass(frozen=True)
+class RunSpec:
+    name: str
+    model: str
+    explicit_negative_proportion: float
+    seeds: tuple[int, ...]
+    regularization_on: str
+    runs_root: Path
+
+
 PRIMARY_COMPARISONS = (
     Comparison("lightgcn_vs_mf_p0", "lightgcn_bpr_p0", "mf_bpr_p0"),
     Comparison("lightgcn_vs_mf_p50", "lightgcn_bpr_p50", "mf_bpr_p50"),
@@ -49,6 +64,13 @@ EXPLORATORY_COMPARISONS = (
     Comparison("lightgcnpp_p50_vs_p0", "lightgcnpp_bpr_p50", "lightgcnpp_bpr_p0"),
 )
 
+LEGACY_COMPARISONS = (
+    Comparison("legacy_vs_corrected_p0", "lightgcn_bpr_legacy_p0", "lightgcn_bpr_p0"),
+    Comparison("legacy_vs_corrected_p25", "lightgcn_bpr_legacy_p25", "lightgcn_bpr_p25"),
+    Comparison("legacy_vs_corrected_p50", "lightgcn_bpr_legacy_p50", "lightgcn_bpr_p50"),
+    Comparison("legacy_p50_vs_p0", "lightgcn_bpr_legacy_p50", "lightgcn_bpr_legacy_p0"),
+)
+
 
 def _run_path(runs_dir: Path, experiment: str, seed: int) -> Path:
     return runs_dir / experiment / f"seed_{seed}" / "metrics.json"
@@ -61,14 +83,29 @@ def _load_run(runs_dir: Path, experiment: str, seed: int) -> dict[str, Any]:
     run = cast(dict[str, Any], json.loads(path.read_text(encoding="utf-8")))
     if run.get("seed") != seed or run.get("experiment") != experiment:
         raise ValueError(f"{path}: mismatched seed or experiment")
-    if run.get("regularization_on") != "initial":
-        raise ValueError(f"{path}: corrected initial-L2 run required")
+    expected = "propagated" if "legacy" in experiment else "initial"
+    if run.get("regularization_on") != expected:
+        raise ValueError(f"{path}: expected {expected} L2 regularization")
     if "test_per_user" not in run:
         raise ValueError(f"{path}: explicit test evaluation required")
     return run
 
 
-def _aggregate(runs_dir: Path, experiment: Experiment) -> dict[str, Any]:
+def _legacy_specs(legacy_runs_dir: Path) -> tuple[RunSpec, ...]:
+    return tuple(
+        RunSpec(
+            name=f"lightgcn_bpr_legacy_p{round(proportion * 100)}",
+            model="lightgcn_bpr",
+            explicit_negative_proportion=proportion,
+            seeds=SEEDS,
+            regularization_on="propagated",
+            runs_root=legacy_runs_dir,
+        )
+        for proportion in EXPLICIT_NEGATIVE_PROPORTIONS
+    )
+
+
+def _aggregate(runs_dir: Path, experiment: RunSpec) -> dict[str, Any]:
     runs = [_load_run(runs_dir, experiment.name, seed) for seed in experiment.seeds]
     summary: dict[str, Any] = {
         "experiment": experiment.name,
@@ -101,7 +138,7 @@ def _aggregate(runs_dir: Path, experiment: Experiment) -> dict[str, Any]:
 
 def _seed_averaged_users(
     runs_dir: Path,
-    experiment: Experiment,
+    experiment: RunSpec,
     *,
     period: str,
     metric: str,
@@ -229,19 +266,37 @@ def main() -> None:
         default=ROOT / "docs" / "final-analysis.json",
     )
     parser.add_argument("--include-lightgcnpp", action="store_true")
+    parser.add_argument("--include-legacy", action="store_true")
+    parser.add_argument(
+        "--legacy-runs-dir",
+        type=Path,
+        default=ROOT / "runs" / "issue6_legacy",
+    )
     parser.add_argument("--table-output", type=Path, default=ROOT / "docs/final-tables.md")
     args = parser.parse_args()
 
     experiments = tuple(
-        e for e in experiment_grid() if args.include_lightgcnpp or e.model != "lightgcnpp_bpr"
+        RunSpec(
+            name=experiment.name,
+            model=experiment.model,
+            explicit_negative_proportion=experiment.explicit_negative_proportion,
+            seeds=experiment.seeds,
+            regularization_on="initial",
+            runs_root=args.runs_dir,
+        )
+        for experiment in experiment_grid()
+        if args.include_lightgcnpp or experiment.model != "lightgcnpp_bpr"
     )
+    if args.include_legacy:
+        experiments += _legacy_specs(args.legacy_runs_dir)
+
     aggregates = {
-        experiment.name: _aggregate(args.runs_dir, experiment) for experiment in experiments
+        experiment.name: _aggregate(experiment.runs_root, experiment) for experiment in experiments
     }
 
     per_user = {
         experiment.name: _seed_averaged_users(
-            args.runs_dir,
+            experiment.runs_root,
             experiment,
             period="test",
             metric=PRIMARY_METRIC,
@@ -285,6 +340,18 @@ def main() -> None:
             "wilcoxon": _wilcoxon_signed_rank(left, right),
         }
 
+    legacy: dict[str, Any] = {}
+    for comparison in LEGACY_COMPARISONS if args.include_legacy else ():
+        left = per_user[comparison.left]
+        right = per_user[comparison.right]
+        legacy[comparison.name] = {
+            "left": comparison.left,
+            "right": comparison.right,
+            "metric": PRIMARY_METRIC,
+            "bootstrap": _paired_bootstrap(left, right),
+            "wilcoxon": _wilcoxon_signed_rank(left, right),
+        }
+
     popularity_path = args.runs_dir / "popularity" / "metrics.json"
     popularity = (
         json.loads(popularity_path.read_text(encoding="utf-8"))
@@ -301,12 +368,15 @@ def main() -> None:
             for metric in METRICS
         }
         summary["scope"] = (
-            "exploratory"
+            "legacy"
+            if name.startswith("lightgcn_bpr_legacy")
+            else "exploratory"
             if name.startswith("lightgcnpp")
             else "sensitivity"
             if name.endswith("p25")
             else "primary"
         )
+        summary["l2_target"] = "propagated" if name.startswith("lightgcn_bpr_legacy") else "initial"
     train = pd.read_csv(args.data_dir / "train.csv")
     activity = {
         experiment.name: _user_activity_groups(train, per_user[experiment.name])
@@ -319,6 +389,7 @@ def main() -> None:
         "aggregates": aggregates,
         "comparisons": comparisons,
         "exploratory_comparisons": exploratory,
+        "legacy_comparisons": legacy,
         "popularity": popularity,
         "test_user_activity_terciles": activity,
     }
@@ -329,19 +400,24 @@ def main() -> None:
     table = [
         "# Generated test results",
         "",
-        "Mean ± sample SD across seeds; gains are absolute.",
+        "Mean ± sample SD across seeds; gains are absolute. The corrected family",
+        "regularizes initial embeddings; the legacy family applies L2 to propagated",
+        "embeddings and is reported separately.",
         "",
-        "| Configuration | Scope | Recall@10 | Recall@20 | NDCG@10 | NDCG@20 | Gain NDCG@20 |",
-        "|---|---|---:|---:|---:|---:|---:|",
+        "| Configuration | Scope | L2 target | Recall@10 | Recall@20 | "
+        "NDCG@10 | NDCG@20 | Gain NDCG@20 |",
+        "|---|---|---|---:|---:|---:|---:|---:|",
     ]
     baseline = " | ".join(f"{popularity['test'][m]:.4f}" for m in METRICS)
-    table.append(f"| Most Popular | baseline | {baseline} | 0 |")
+    table.append(f"| Most Popular | baseline | — | {baseline} | 0 |")
     for name, summary in aggregates.items():
         cells = " | ".join(
             f"{summary['test'][m]['mean']:.4f} ± {summary['test'][m]['std']:.4f}" for m in METRICS
         )
         gain = summary["gain_over_popularity"][PRIMARY_METRIC]
-        table.append(f"| {name} | {summary['scope']} | {cells} | {gain:+.4f} |")
+        table.append(
+            f"| {name} | {summary['scope']} | {summary['l2_target']} | {cells} | {gain:+.4f} |"
+        )
     table.extend(
         [
             "",
@@ -356,6 +432,21 @@ def main() -> None:
             f"[{b['ci95_lower']:+.4f}, {b['ci95_upper']:+.4f}] | "
             f"{result['wilcoxon']['p_value']:.4g} | {result['holm_adjusted_p']:.4g} |"
         )
+    if legacy:
+        table.extend(
+            [
+                "",
+                "| Legacy L2 diagnostic | Difference | 95% CI | Raw p |",
+                "|---|---:|---:|---:|",
+            ]
+        )
+        for name, result in legacy.items():
+            b = result["bootstrap"]
+            table.append(
+                f"| {name} | {b['mean_difference']:+.4f} | "
+                f"[{b['ci95_lower']:+.4f}, {b['ci95_upper']:+.4f}] | "
+                f"{result['wilcoxon']['p_value']:.4g} |"
+            )
     args.table_output.parent.mkdir(parents=True, exist_ok=True)
     args.table_output.write_text("\n".join(table) + "\n", encoding="utf-8")
     print(f"wrote {args.output}")
@@ -368,6 +459,13 @@ def main() -> None:
             f"holm_p={result['holm_adjusted_p']:.4f}"
         )
     for name, result in exploratory.items():
+        bootstrap = result["bootstrap"]
+        print(
+            f"{name}: diff={bootstrap['mean_difference']:+.4f} "
+            f"CI=[{bootstrap['ci95_lower']:+.4f}, {bootstrap['ci95_upper']:+.4f}] "
+            f"wilcoxon_p={result['wilcoxon']['p_value']:.4f}"
+        )
+    for name, result in legacy.items():
         bootstrap = result["bootstrap"]
         print(
             f"{name}: diff={bootstrap['mean_difference']:+.4f} "
