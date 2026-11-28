@@ -55,17 +55,41 @@ for run in runs/corrected/*/seed_*; do
 done
 uv run python -m scripts.run_popularity --output runs/corrected/popularity/metrics.json
 uv run python -m scripts.analyze_results --runs-dir runs/corrected \
-  --output docs/final-analysis.json --table-output docs/final-tables.md
+  --output docs/analysis.json --table-output docs/final-tables.md
 ```
 
 For tuned runs, use distinct directories during tuning and copy only the locked,
 selected seed directories into a new analysis directory using the same naming
 scheme. Do not combine validation and final data or retrain on validation.
-The analyzer rejects missing seed metadata, legacy L2, missing test results,
-nonmatching user sets and non-773-user cohorts. Add `--include-lightgcnpp` only
-when all exploratory configurations are explicitly selected and evaluated.
-The existing `docs/analysis.json` and `docs/results.md` remain historical legacy
-artifacts. No updated quantitative claim is valid until corrected runs finish.
+The analyzer rejects missing seed metadata, wrong L2 provenance, missing test
+results, nonmatching user sets and non-773-user cohorts. Add `--include-lightgcnpp`
+only when all exploratory configurations are explicitly selected and evaluated.
+
+The issue #6 legacy ablation lives under `runs/issue6_legacy` and uses
+`--regularization-on propagated`. Include it only with `--include-legacy`; those
+rows are labelled legacy, excluded from the Holm family, and compared against the
+corrected family as diagnostics:
+
+```bash
+for proportion in 0.0 0.5 0.25; do
+  case "$proportion" in 0.0) percent=0;; 0.5) percent=50;; 0.25) percent=25;; esac
+  for seed in 42 43 44; do
+    uv run python -m scripts.train --model lightgcn_bpr \
+      --regularization-on propagated \
+      --explicit-negative-proportion "$proportion" --seed "$seed" \
+      --output-dir "runs/issue6_legacy/lightgcn_bpr_legacy_p${percent}/seed_${seed}"
+  done
+done
+for run in runs/issue6_legacy/lightgcn_bpr_legacy_p*/seed_*; do
+  uv run python -m scripts.evaluate_checkpoint --run-dir "$run"
+done
+uv run python -m scripts.analyze_results --runs-dir runs/corrected \
+  --include-legacy --output docs/analysis.json --table-output docs/final-tables.md
+```
+
+`docs/analysis.json` and `docs/results.md` now reflect the corrected runs.
+The legacy rows are retained only to demonstrate that the L2 target does not change
+the corrected graph-effect conclusion.
 
 The paired intervals bootstrap the 773 users after averaging each user's metric
 across fixed seeds (10,000 replicates); they describe user-level uncertainty,
