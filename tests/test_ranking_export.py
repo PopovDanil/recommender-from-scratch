@@ -1,6 +1,8 @@
+from copy import deepcopy
+
 import pandas as pd
 import pytest
-from scripts.analyze_popularity import summarize
+from scripts.analyze_popularity import BINS, aggregate_runs, render_table, signature, summarize
 from scripts.export_rankings import export_rows
 from src.data.processed import ProcessedSplits
 from src.evaluation.metrics import DEFAULT_METRICS, EvaluationSplit, evaluate_per_user
@@ -43,3 +45,77 @@ def test_export_reproduces_canonical_metrics():
     assert stats["1-9"]["exposure@20"] == 1
     assert stats["1-9"]["recall@20"] == 1
     assert stats["10-99"]["recall@20"] is None
+
+
+def popularity_results():
+    bins = {
+        name: {
+            "catalog_items": 10,
+            "eligible_users": 5,
+            "relevant_test_targets": 7,
+            "exposure@20": 0.25,
+            "recall@20": 0.2,
+        }
+        for name in BINS
+    }
+    results = [
+        {
+            "configuration": "popularity",
+            "seed": None,
+            "regularization_on": "not_applicable",
+            "bins": deepcopy(bins),
+        }
+    ]
+    for model in ("mf_bpr", "lightgcn_bpr"):
+        for percent in (0, 25, 50):
+            for seed, recall in zip((42, 43, 44), (0.1, 0.2, 0.3), strict=True):
+                run_bins = deepcopy(bins)
+                for values in run_bins.values():
+                    values["recall@20"] = recall
+                results.append(
+                    {
+                        "configuration": f"{model}_p{percent}",
+                        "seed": seed,
+                        "regularization_on": "initial",
+                        "bins": run_bins,
+                    }
+                )
+    return results
+
+
+def test_popularity_table_sample_sd_and_counts():
+    aggregates = aggregate_runs(popularity_results())
+    bin_result = aggregates["mf_bpr_p50"]["bins"]["1-9"]
+    assert bin_result["recall@20"] == pytest.approx({"mean": 0.2, "std": 0.1})
+    assert bin_result["eligible_users"] == 5
+    assert aggregates["popularity"]["bins"]["1-9"]["recall@20"]["std"] is None
+    assert "0.200000 ± 0.100000" in render_table(aggregates)
+
+
+@pytest.mark.parametrize("change", ["missing", "duplicate", "legacy", "population"])
+def test_popularity_table_requires_complete_matching_runs(change):
+    results = popularity_results()
+    if change == "missing":
+        results.pop()
+    elif change == "duplicate":
+        results[-1] = results[-2]
+    elif change == "legacy":
+        results[-1]["regularization_on"] = "propagated"
+    else:
+        results[-1]["bins"]["1-9"]["eligible_users"] = 4
+    with pytest.raises(ValueError):
+        aggregate_runs(results)
+
+
+def test_signatures_include_dislikes_below_top20():
+    rows = [
+        {
+            "user_id": 1,
+            "candidate_set_size": 100,
+            "candidate_sha256": "same",
+            "test_items": [{"movie_id": 5, "test_label": "negative", "test_rating": 1, "rank": 80}],
+        }
+    ]
+    other = deepcopy(rows)
+    other[0]["test_items"] = []
+    assert signature(rows) != signature(other)
