@@ -51,12 +51,12 @@ def _iso(epoch: int) -> str:
 
 
 def _relative(path: Path) -> str:
-    return str(path.relative_to(ROOT))
+    return path.relative_to(ROOT).as_posix()
 
 
 def _write_split(frame: pd.DataFrame, path: Path) -> dict[str, object]:
     ordered = frame.sort_values(["timestamp", "user_id", "movie_id"]).loc[:, list(SPLIT_COLUMNS)]
-    ordered.to_csv(path, index=False)
+    ordered.to_csv(path, index=False, lineterminator="\n")
     return {
         "path": _relative(path),
         "rows": len(ordered),
@@ -65,7 +65,7 @@ def _write_split(frame: pd.DataFrame, path: Path) -> dict[str, object]:
 
 
 def _write_catalog(catalog: pd.DataFrame, path: Path) -> dict[str, object]:
-    catalog.to_csv(path, index=False)
+    catalog.to_csv(path, index=False, lineterminator="\n")
     return {
         "path": _relative(path),
         "rows": len(catalog),
@@ -209,7 +209,7 @@ def main() -> None:
     }
 
     args.manifest.parent.mkdir(parents=True, exist_ok=True)
-    with args.manifest.open("w", encoding="utf-8") as handle:
+    with args.manifest.open("w", encoding="utf-8", newline="\n") as handle:
         yaml.safe_dump(manifest, handle, sort_keys=False, allow_unicode=True)
 
     print(f"wrote {args.output_dir}")
