@@ -1,0 +1,1175 @@
+{
+  "issue": "https://github.com/PopovDanil/recommender-from-scratch/issues/7",
+  "primary_users": 773,
+  "dislike_users": 580,
+  "eligible_dislike_pairs": 8427,
+  "definition": "mean_user(count(eligible test dislikes ranked <=20) / count(eligible test dislikes))",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "display_seed": 42,
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20241102
+  },
+  "runs": [
+    {
+      "configuration": "popularity",
+      "seed": null,
+      "source": "runs/corrected/exports/popularity.jsonl",
+      "sha256": "8928c8e981925a26889177a938aae3dba2e2d605e0eb18959eadb296dfab6902",
+      "metrics": "runs/corrected/popularity/metrics.json",
+      "metrics_sha256": "e7a945176c079219c7cf8af22e46889ccf6f073ec8eade3f6faab121e45b74d8",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 173,
+      "macro_mean": 0.03438100920008581
+    },
+    {
+      "configuration": "mf_bpr_p0",
+      "seed": 42,
+      "source": "runs/imported-issue6/exports/mf_bpr_p0_seed_42.jsonl",
+      "sha256": "379e9cf8a582b1cfac66fb3d48d0d14039fab3b2898f17f4d725ffdc805975a4",
+      "metrics": "runs/imported-issue6/corrected/mf_bpr_p0/seed_42/metrics.json",
+      "metrics_sha256": "fd866ed49c7aa30f3f4943e7f72712bb9a187e38af62e49affb7a36902ea1221",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 177,
+      "macro_mean": 0.031132418290108918
+    },
+    {
+      "configuration": "mf_bpr_p0",
+      "seed": 43,
+      "source": "runs/imported-issue6/exports/mf_bpr_p0_seed_43.jsonl",
+      "sha256": "9719941d9e090b07ba9226fdffc091e5adb9e6071dae5a9272b916b38b4b0e2f",
+      "metrics": "runs/imported-issue6/corrected/mf_bpr_p0/seed_43/metrics.json",
+      "metrics_sha256": "f57c28155e8b49d7e2c2859900342d81016073ae565301991c8e53a7a78c974a",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 188,
+      "macro_mean": 0.03209512018415846
+    },
+    {
+      "configuration": "mf_bpr_p0",
+      "seed": 44,
+      "source": "runs/imported-issue6/exports/mf_bpr_p0_seed_44.jsonl",
+      "sha256": "20701a5e978a00ad0236f0692b562fdc38fbc7376f50186618941c5c001985cd",
+      "metrics": "runs/imported-issue6/corrected/mf_bpr_p0/seed_44/metrics.json",
+      "metrics_sha256": "bd7794b9d3f0b35e598a03e1f7d6b89f06ac2eb81f4e38cd86cebd6270c55c64",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 171,
+      "macro_mean": 0.033890399802676226
+    },
+    {
+      "configuration": "lightgcn_bpr_p0",
+      "seed": 42,
+      "source": "runs/imported-issue6/exports/lightgcn_bpr_p0_seed_42.jsonl",
+      "sha256": "226130c3a5ae32051610684dedcd5a764008f3bf8fdbc27f722e023594bc8104",
+      "metrics": "runs/imported-issue6/corrected/lightgcn_bpr_p0/seed_42/metrics.json",
+      "metrics_sha256": "55929fba14a879c006b30b9b27796840c8e688dff3180413feea729676f64a45",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 184,
+      "macro_mean": 0.034758905019585916
+    },
+    {
+      "configuration": "lightgcn_bpr_p0",
+      "seed": 43,
+      "source": "runs/imported-issue6/exports/lightgcn_bpr_p0_seed_43.jsonl",
+      "sha256": "c1aacca58d360b259726704b43e47b0d7d771b00d835a0486560295d574a898a",
+      "metrics": "runs/imported-issue6/corrected/lightgcn_bpr_p0/seed_43/metrics.json",
+      "metrics_sha256": "2c3bd3de5c2483531fa7558c830f3ec6790004a17670f3607eaead52515008a6",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 179,
+      "macro_mean": 0.032802398862907825
+    },
+    {
+      "configuration": "lightgcn_bpr_p0",
+      "seed": 44,
+      "source": "runs/imported-issue6/exports/lightgcn_bpr_p0_seed_44.jsonl",
+      "sha256": "3fafe8bad10ff23d186c575dfba0da40272a881ebd11bf111994259eb4436b1f",
+      "metrics": "runs/imported-issue6/corrected/lightgcn_bpr_p0/seed_44/metrics.json",
+      "metrics_sha256": "3b7b1f80cfc168d9a66786dbeb2b0d11310c1072cf4b2abe147014ac40c03303",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 180,
+      "macro_mean": 0.03437589324493295
+    },
+    {
+      "configuration": "mf_bpr_p25",
+      "seed": 42,
+      "source": "runs/imported-issue6/exports/mf_bpr_p25_seed_42.jsonl",
+      "sha256": "f658178852ac3d8251e101387f4b207b6f8c3d6ca685c49d03b4ea92cef3aee9",
+      "metrics": "runs/imported-issue6/corrected/mf_bpr_p25/seed_42/metrics.json",
+      "metrics_sha256": "cc8596dcf2b97ad28f1a787b283d91d56823c4964d2db873752635006f75187f",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 114,
+      "macro_mean": 0.019668246374570573
+    },
+    {
+      "configuration": "mf_bpr_p25",
+      "seed": 43,
+      "source": "runs/imported-issue6/exports/mf_bpr_p25_seed_43.jsonl",
+      "sha256": "988e10721f30f7ed43a049179c6703eef1ad7001274b8c873121b9c9e67cb261",
+      "metrics": "runs/imported-issue6/corrected/mf_bpr_p25/seed_43/metrics.json",
+      "metrics_sha256": "e5701a51932328f6408d986d2f6fc4a55108a54e0892e0fa5c5999044cae2558",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 110,
+      "macro_mean": 0.017154452409972733
+    },
+    {
+      "configuration": "mf_bpr_p25",
+      "seed": 44,
+      "source": "runs/imported-issue6/exports/mf_bpr_p25_seed_44.jsonl",
+      "sha256": "ecdb556cf315b7c7074e0873889d7a2728a48d807fb753861e9d5a087e899f46",
+      "metrics": "runs/imported-issue6/corrected/mf_bpr_p25/seed_44/metrics.json",
+      "metrics_sha256": "d53d141b93a45748917c5d2cb750024d1f2ed9b7e063a0b468e5c21e21c25859",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 105,
+      "macro_mean": 0.022596261142289374
+    },
+    {
+      "configuration": "lightgcn_bpr_p25",
+      "seed": 42,
+      "source": "runs/imported-issue6/exports/lightgcn_bpr_p25_seed_42.jsonl",
+      "sha256": "3c19355a99ac1e8035466007f83cfd7723df924785c5fc306d4795de87eb48d6",
+      "metrics": "runs/imported-issue6/corrected/lightgcn_bpr_p25/seed_42/metrics.json",
+      "metrics_sha256": "ceb5b418f47c5ecdc0915acfea7aaa889ee438bf5326be34f9eb2030c5dc820c",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 117,
+      "macro_mean": 0.02634392623458382
+    },
+    {
+      "configuration": "lightgcn_bpr_p25",
+      "seed": 43,
+      "source": "runs/imported-issue6/exports/lightgcn_bpr_p25_seed_43.jsonl",
+      "sha256": "06a3ae8bb6bc5e2878b20d9f0f5616d9865a5ac7dd082faca21cd365d66f4450",
+      "metrics": "runs/imported-issue6/corrected/lightgcn_bpr_p25/seed_43/metrics.json",
+      "metrics_sha256": "3077d0ae1fda7c8d7a9fe99d3ca1e5f0a3467d895dafa1f0d87b645ad5e53171",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 121,
+      "macro_mean": 0.025743697688594355
+    },
+    {
+      "configuration": "lightgcn_bpr_p25",
+      "seed": 44,
+      "source": "runs/imported-issue6/exports/lightgcn_bpr_p25_seed_44.jsonl",
+      "sha256": "a130721da3af85300161dd3fd2579195162147e84abe532c3ea3d53ab8568445",
+      "metrics": "runs/imported-issue6/corrected/lightgcn_bpr_p25/seed_44/metrics.json",
+      "metrics_sha256": "ee6bf29b7d4200430702c4bcb7c0c02bfd425a751c6bb13e01b6aaf805d061e4",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 122,
+      "macro_mean": 0.02672081734837408
+    },
+    {
+      "configuration": "mf_bpr_p50",
+      "seed": 42,
+      "source": "runs/imported-issue6/exports/mf_bpr_p50_seed_42.jsonl",
+      "sha256": "a6a30967e087ad482d2261aac80c29ab12951ee437cc4847bc39d27f77f3dd77",
+      "metrics": "runs/imported-issue6/corrected/mf_bpr_p50/seed_42/metrics.json",
+      "metrics_sha256": "7ab8786972e2abf899e2f0d6a02a525b9d2c8cfb7c1b538663437149ef485b24",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 105,
+      "macro_mean": 0.01958621029351565
+    },
+    {
+      "configuration": "mf_bpr_p50",
+      "seed": 43,
+      "source": "runs/imported-issue6/exports/mf_bpr_p50_seed_43.jsonl",
+      "sha256": "d2108c6255f777a04732a1cc7ce0f7b9b54d7b404e5a153aa500ce2ffbe64ba8",
+      "metrics": "runs/imported-issue6/corrected/mf_bpr_p50/seed_43/metrics.json",
+      "metrics_sha256": "287a6e03cab846daace797fb48fca9be4dc39952968872ecf23513f72f2365d1",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 107,
+      "macro_mean": 0.016500149289255445
+    },
+    {
+      "configuration": "mf_bpr_p50",
+      "seed": 44,
+      "source": "runs/imported-issue6/exports/mf_bpr_p50_seed_44.jsonl",
+      "sha256": "51482ec87d70675fd0291247b94e3544f64fa2fbfc1c399fc3bb3ad1c276b7c8",
+      "metrics": "runs/imported-issue6/corrected/mf_bpr_p50/seed_44/metrics.json",
+      "metrics_sha256": "78ae3781dfffa3f0a13051a79102fedfbf6aced93678c0a8498f6ed1dce0914e",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 91,
+      "macro_mean": 0.018310851755256596
+    },
+    {
+      "configuration": "lightgcn_bpr_p50",
+      "seed": 42,
+      "source": "runs/imported-issue6/exports/lightgcn_bpr_p50_seed_42.jsonl",
+      "sha256": "3ffe95f6134c8fb65fb13d68e574c58a5cc50a642a2b8dde9964107bf40c1a08",
+      "metrics": "runs/imported-issue6/corrected/lightgcn_bpr_p50/seed_42/metrics.json",
+      "metrics_sha256": "4c1e9ede3cbc22557b46ecdad2d9bfe8e263d43435010fdfb82b5f5d7a81d036",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 97,
+      "macro_mean": 0.022194100357881764
+    },
+    {
+      "configuration": "lightgcn_bpr_p50",
+      "seed": 43,
+      "source": "runs/imported-issue6/exports/lightgcn_bpr_p50_seed_43.jsonl",
+      "sha256": "28829fe22b6fa1b69665b34d1e18ea1b603b4bc221b3d2ce1f7d0824126cb4bb",
+      "metrics": "runs/imported-issue6/corrected/lightgcn_bpr_p50/seed_43/metrics.json",
+      "metrics_sha256": "6a745b24408e4d89e803d6f56174cd0fc0b0591f6888188a5cf891dd05cd5a33",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 100,
+      "macro_mean": 0.02204221389589989
+    },
+    {
+      "configuration": "lightgcn_bpr_p50",
+      "seed": 44,
+      "source": "runs/imported-issue6/exports/lightgcn_bpr_p50_seed_44.jsonl",
+      "sha256": "4e968ec3eec9a76e2fcb38f2859873b4f1acded1813a6ae449968ed04c2b186d",
+      "metrics": "runs/imported-issue6/corrected/lightgcn_bpr_p50/seed_44/metrics.json",
+      "metrics_sha256": "bd71592da13378f4a220eb74fd7d0afee1787b2c898e810d05b88ff0ea7f8ef6",
+      "users": 580,
+      "eligible_pairs": 8427,
+      "top20_hits": 101,
+      "macro_mean": 0.023495534684217275
+    }
+  ],
+  "aggregates": {
+    "popularity": {
+      "mean": 0.03438100920008581,
+      "std": null
+    },
+    "mf_bpr_p0": {
+      "mean": 0.032372646092314536,
+      "std": 0.0013997789033233623
+    },
+    "mf_bpr_p25": {
+      "mean": 0.019806319975610893,
+      "std": 0.0027235305779920284
+    },
+    "mf_bpr_p50": {
+      "mean": 0.018132403779342565,
+      "std": 0.0015507501057825974
+    },
+    "lightgcn_bpr_p0": {
+      "mean": 0.03397906570914223,
+      "std": 0.0010368621678656805
+    },
+    "lightgcn_bpr_p25": {
+      "mean": 0.02626948042385075,
+      "std": 0.0004927954356868475
+    },
+    "lightgcn_bpr_p50": {
+      "mean": 0.022577282979332976,
+      "std": 0.0007988473067336044
+    }
+  },
+  "comparisons": {
+    "lightgcn_minus_mf_p0": {
+      "n_users": 580.0,
+      "mean_difference": 0.001606419616827696,
+      "ci95_lower": -0.004174478509151942,
+      "ci95_upper": 0.007253348642411117
+    },
+    "lightgcn_minus_mf_p50": {
+      "n_users": 580.0,
+      "mean_difference": 0.004444879199990414,
+      "ci95_lower": -0.0015750189193140458,
+      "ci95_upper": 0.011350689568811832
+    }
+  },
+  "cases": [
+    {
+      "user_id": 4079,
+      "mean_ndcg20": {
+        "mf_bpr": 0.1111111111111111,
+        "lightgcn_bpr": 0.5872865023809717
+      },
+      "mean_difference": 0.4761753912698606,
+      "seed42_ndcg20": {
+        "mf_bpr": 0.3333333333333333,
+        "lightgcn_bpr": 0.6309297535714575
+      },
+      "seed42_difference": 0.2975964202381242,
+      "seed42_direction_matches_mean": true,
+      "entered_lightgcn_top20": [
+        {
+          "movie_id": 914,
+          "title": "My Fair Lady (1964)",
+          "rank": 3,
+          "score": 3.269710063934326,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 448
+        },
+        {
+          "movie_id": 1287,
+          "title": "Ben-Hur (1959)",
+          "rank": 4,
+          "score": 3.229785680770874,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 500
+        },
+        {
+          "movie_id": 1950,
+          "title": "In the Heat of the Night (1967)",
+          "rank": 6,
+          "score": 3.02587628364563,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 257
+        },
+        {
+          "movie_id": 2565,
+          "title": "King and I, The (1956)",
+          "rank": 9,
+          "score": 3.0049877166748047,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 239
+        },
+        {
+          "movie_id": 1283,
+          "title": "High Noon (1952)",
+          "rank": 10,
+          "score": 2.998263120651245,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 288
+        },
+        {
+          "movie_id": 3334,
+          "title": "Key Largo (1948)",
+          "rank": 11,
+          "score": 2.964224100112915,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 344
+        },
+        {
+          "movie_id": 1207,
+          "title": "To Kill a Mockingbird (1962)",
+          "rank": 12,
+          "score": 2.9526114463806152,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 745
+        },
+        {
+          "movie_id": 3494,
+          "title": "True Grit (1969)",
+          "rank": 14,
+          "score": 2.8390820026397705,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 189
+        },
+        {
+          "movie_id": 3468,
+          "title": "Hustler, The (1961)",
+          "rank": 15,
+          "score": 2.8377022743225098,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 342
+        },
+        {
+          "movie_id": 905,
+          "title": "It Happened One Night (1934)",
+          "rank": 16,
+          "score": 2.8091177940368652,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 294
+        },
+        {
+          "movie_id": 1947,
+          "title": "West Side Story (1961)",
+          "rank": 17,
+          "score": 2.800528049468994,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 501
+        },
+        {
+          "movie_id": 930,
+          "title": "Notorious (1946)",
+          "rank": 18,
+          "score": 2.7370810508728027,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 349
+        },
+        {
+          "movie_id": 1931,
+          "title": "Mutiny on the Bounty (1935)",
+          "rank": 19,
+          "score": 2.7332844734191895,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 167
+        },
+        {
+          "movie_id": 1247,
+          "title": "Graduate, The (1967)",
+          "rank": 20,
+          "score": 2.7038795948028564,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 944
+        }
+      ],
+      "left_mf_top20": [
+        {
+          "movie_id": 2406,
+          "title": "Romancing the Stone (1984)",
+          "rank": 1,
+          "score": 4.473567485809326,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 760
+        },
+        {
+          "movie_id": 1278,
+          "title": "Young Frankenstein (1974)",
+          "rank": 3,
+          "score": 3.9104509353637695,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 918
+        },
+        {
+          "movie_id": 1226,
+          "title": "Quiet Man, The (1952)",
+          "rank": 4,
+          "score": 3.702892780303955,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 152
+        },
+        {
+          "movie_id": 3039,
+          "title": "Trading Places (1983)",
+          "rank": 5,
+          "score": 3.601961374282837,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 514
+        },
+        {
+          "movie_id": 1235,
+          "title": "Harold and Maude (1971)",
+          "rank": 6,
+          "score": 3.5410256385803223,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 496
+        },
+        {
+          "movie_id": 3066,
+          "title": "Tora! Tora! Tora! (1970)",
+          "rank": 8,
+          "score": 3.4538259506225586,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 101
+        },
+        {
+          "movie_id": 1201,
+          "title": "Good, The Bad and The Ugly, The (1966)",
+          "rank": 9,
+          "score": 3.3528013229370117,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 604
+        },
+        {
+          "movie_id": 1292,
+          "title": "Being There (1979)",
+          "rank": 10,
+          "score": 3.283879518508911,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 380
+        },
+        {
+          "movie_id": 3037,
+          "title": "Little Big Man (1970)",
+          "rank": 11,
+          "score": 3.2106871604919434,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 426
+        },
+        {
+          "movie_id": 1233,
+          "title": "Boat, The (Das Boot) (1981)",
+          "rank": 13,
+          "score": 3.111631393432617,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 796
+        },
+        {
+          "movie_id": 1099,
+          "title": "Christmas Carol, A (1938)",
+          "rank": 15,
+          "score": 3.076716423034668,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 132
+        },
+        {
+          "movie_id": 3735,
+          "title": "Serpico (1973)",
+          "rank": 16,
+          "score": 3.0448410511016846,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 352
+        },
+        {
+          "movie_id": 610,
+          "title": "Heavy Metal (1981)",
+          "rank": 17,
+          "score": 3.0356318950653076,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 309
+        },
+        {
+          "movie_id": 1078,
+          "title": "Bananas (1971)",
+          "rank": 20,
+          "score": 2.9259305000305176,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 235
+        }
+      ],
+      "test_items": [
+        {
+          "movie_id": 3035,
+          "title": "Mister Roberts (1955)",
+          "test_rating": 4,
+          "test_label": "positive",
+          "mf_rank": 7,
+          "lightgcn_rank": 2,
+          "rank_gain": 5
+        }
+      ]
+    },
+    {
+      "user_id": 5034,
+      "mean_ndcg20": {
+        "mf_bpr": 0.29204289322126553,
+        "lightgcn_bpr": 0.7110213219320834
+      },
+      "mean_difference": 0.4189784287108179,
+      "seed42_ndcg20": {
+        "mf_bpr": 0.20765974846453636,
+        "lightgcn_bpr": 0.5756668048463258
+      },
+      "seed42_difference": 0.36800705638178943,
+      "seed42_direction_matches_mean": true,
+      "entered_lightgcn_top20": [
+        {
+          "movie_id": 1259,
+          "title": "Stand by Me (1986)",
+          "rank": 3,
+          "score": 6.009678840637207,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1359
+        },
+        {
+          "movie_id": 1,
+          "title": "Toy Story (1995)",
+          "rank": 4,
+          "score": 5.944862365722656,
+          "test_rating": 4,
+          "test_label": "positive",
+          "train_positive_count": 1567
+        },
+        {
+          "movie_id": 908,
+          "title": "North by Northwest (1959)",
+          "rank": 6,
+          "score": 5.908944129943848,
+          "test_rating": 4,
+          "test_label": "positive",
+          "train_positive_count": 1099
+        },
+        {
+          "movie_id": 1234,
+          "title": "Sting, The (1973)",
+          "rank": 11,
+          "score": 5.6303606033325195,
+          "test_rating": 5,
+          "test_label": "positive",
+          "train_positive_count": 828
+        },
+        {
+          "movie_id": 150,
+          "title": "Apollo 13 (1995)",
+          "rank": 14,
+          "score": 5.375181198120117,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 872
+        },
+        {
+          "movie_id": 1250,
+          "title": "Bridge on the River Kwai, The (1957)",
+          "rank": 15,
+          "score": 5.2574543952941895,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 755
+        },
+        {
+          "movie_id": 2716,
+          "title": "Ghostbusters (1984)",
+          "rank": 17,
+          "score": 5.2560200691223145,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1453
+        },
+        {
+          "movie_id": 2194,
+          "title": "Untouchables, The (1987)",
+          "rank": 18,
+          "score": 5.22755765914917,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 775
+        },
+        {
+          "movie_id": 1674,
+          "title": "Witness (1985)",
+          "rank": 19,
+          "score": 5.148007392883301,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 746
+        },
+        {
+          "movie_id": 356,
+          "title": "Forrest Gump (1994)",
+          "rank": 20,
+          "score": 5.1266984939575195,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1555
+        }
+      ],
+      "left_mf_top20": [
+        {
+          "movie_id": 1079,
+          "title": "Fish Called Wanda, A (1988)",
+          "rank": 2,
+          "score": 4.824092864990234,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 915
+        },
+        {
+          "movie_id": 2324,
+          "title": "Life Is Beautiful (La Vita è bella) (1997)",
+          "rank": 5,
+          "score": 4.442015171051025,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 913
+        },
+        {
+          "movie_id": 1374,
+          "title": "Star Trek: The Wrath of Khan (1982)",
+          "rank": 6,
+          "score": 4.229059219360352,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 958
+        },
+        {
+          "movie_id": 2947,
+          "title": "Goldfinger (1964)",
+          "rank": 8,
+          "score": 4.192880630493164,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 624
+        },
+        {
+          "movie_id": 590,
+          "title": "Dances with Wolves (1990)",
+          "rank": 12,
+          "score": 3.822058916091919,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 933
+        },
+        {
+          "movie_id": 1265,
+          "title": "Groundhog Day (1993)",
+          "rank": 13,
+          "score": 3.8051109313964844,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1541
+        },
+        {
+          "movie_id": 111,
+          "title": "Taxi Driver (1976)",
+          "rank": 14,
+          "score": 3.6708340644836426,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 944
+        },
+        {
+          "movie_id": 1258,
+          "title": "Shining, The (1980)",
+          "rank": 15,
+          "score": 3.6633644104003906,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 751
+        },
+        {
+          "movie_id": 3471,
+          "title": "Close Encounters of the Third Kind (1977)",
+          "rank": 18,
+          "score": 3.5981576442718506,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 971
+        },
+        {
+          "movie_id": 39,
+          "title": "Clueless (1995)",
+          "rank": 20,
+          "score": 3.533618927001953,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 763
+        }
+      ],
+      "test_items": [
+        {
+          "movie_id": 1,
+          "title": "Toy Story (1995)",
+          "test_rating": 4,
+          "test_label": "positive",
+          "mf_rank": 34,
+          "lightgcn_rank": 4,
+          "rank_gain": 30
+        },
+        {
+          "movie_id": 908,
+          "title": "North by Northwest (1959)",
+          "test_rating": 4,
+          "test_label": "positive",
+          "mf_rank": 41,
+          "lightgcn_rank": 6,
+          "rank_gain": 35
+        },
+        {
+          "movie_id": 912,
+          "title": "Casablanca (1942)",
+          "test_rating": 4,
+          "test_label": "positive",
+          "mf_rank": 11,
+          "lightgcn_rank": 5,
+          "rank_gain": 6
+        },
+        {
+          "movie_id": 1234,
+          "title": "Sting, The (1973)",
+          "test_rating": 5,
+          "test_label": "positive",
+          "mf_rank": 57,
+          "lightgcn_rank": 11,
+          "rank_gain": 46
+        },
+        {
+          "movie_id": 1307,
+          "title": "When Harry Met Sally... (1989)",
+          "test_rating": 4,
+          "test_label": "positive",
+          "mf_rank": 7,
+          "lightgcn_rank": 16,
+          "rank_gain": -9
+        }
+      ]
+    },
+    {
+      "user_id": 311,
+      "mean_ndcg20": {
+        "mf_bpr": 0.8794589406920458,
+        "lightgcn_bpr": 0.5316064933367239
+      },
+      "mean_difference": -0.34785244735532184,
+      "seed42_ndcg20": {
+        "mf_bpr": 0.8529278650606567,
+        "lightgcn_bpr": 0.528616834809974
+      },
+      "seed42_difference": -0.32431103025068264,
+      "seed42_direction_matches_mean": true,
+      "entered_lightgcn_top20": [
+        {
+          "movie_id": 2858,
+          "title": "American Beauty (1999)",
+          "rank": 9,
+          "score": 5.338669776916504,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 2749
+        },
+        {
+          "movie_id": 3578,
+          "title": "Gladiator (2000)",
+          "rank": 11,
+          "score": 5.303271293640137,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1318
+        },
+        {
+          "movie_id": 1,
+          "title": "Toy Story (1995)",
+          "rank": 14,
+          "score": 5.098184108734131,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1567
+        },
+        {
+          "movie_id": 2396,
+          "title": "Shakespeare in Love (1998)",
+          "rank": 15,
+          "score": 4.976451873779297,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1780
+        },
+        {
+          "movie_id": 150,
+          "title": "Apollo 13 (1995)",
+          "rank": 18,
+          "score": 4.893764495849609,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 872
+        },
+        {
+          "movie_id": 2571,
+          "title": "Matrix, The (1999)",
+          "rank": 20,
+          "score": 4.701913356781006,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 2056
+        }
+      ],
+      "left_mf_top20": [
+        {
+          "movie_id": 2716,
+          "title": "Ghostbusters (1984)",
+          "rank": 7,
+          "score": 4.546939373016357,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1453
+        },
+        {
+          "movie_id": 1036,
+          "title": "Die Hard (1988)",
+          "rank": 11,
+          "score": 4.16001558303833,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1232
+        },
+        {
+          "movie_id": 2628,
+          "title": "Star Wars: Episode I - The Phantom Menace (1999)",
+          "rank": 15,
+          "score": 3.9512476921081543,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1069
+        },
+        {
+          "movie_id": 858,
+          "title": "Godfather, The (1972)",
+          "rank": 16,
+          "score": 3.8410627841949463,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1844
+        },
+        {
+          "movie_id": 1200,
+          "title": "Aliens (1986)",
+          "rank": 17,
+          "score": 3.8381519317626953,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1335
+        },
+        {
+          "movie_id": 1617,
+          "title": "L.A. Confidential (1997)",
+          "rank": 20,
+          "score": 3.7868151664733887,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1766
+        }
+      ],
+      "test_items": [
+        {
+          "movie_id": 260,
+          "title": "Star Wars: Episode IV - A New Hope (1977)",
+          "test_rating": 5,
+          "test_label": "positive",
+          "mf_rank": 5,
+          "lightgcn_rank": 6,
+          "rank_gain": -1
+        },
+        {
+          "movie_id": 1196,
+          "title": "Star Wars: Episode V - The Empire Strikes Back (1980)",
+          "test_rating": 4,
+          "test_label": "positive",
+          "mf_rank": 4,
+          "lightgcn_rank": 12,
+          "rank_gain": -8
+        },
+        {
+          "movie_id": 1198,
+          "title": "Raiders of the Lost Ark (1981)",
+          "test_rating": 5,
+          "test_label": "positive",
+          "mf_rank": 1,
+          "lightgcn_rank": 3,
+          "rank_gain": -2
+        }
+      ]
+    },
+    {
+      "user_id": 3150,
+      "mean_ndcg20": {
+        "mf_bpr": 0.33056004670122646,
+        "lightgcn_bpr": 0.0
+      },
+      "mean_difference": -0.33056004670122646,
+      "seed42_ndcg20": {
+        "mf_bpr": 0.43067655807339306,
+        "lightgcn_bpr": 0.0
+      },
+      "seed42_difference": -0.43067655807339306,
+      "seed42_direction_matches_mean": true,
+      "entered_lightgcn_top20": [
+        {
+          "movie_id": 356,
+          "title": "Forrest Gump (1994)",
+          "rank": 2,
+          "score": 5.124147891998291,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1555
+        },
+        {
+          "movie_id": 2028,
+          "title": "Saving Private Ryan (1998)",
+          "rank": 3,
+          "score": 4.8922576904296875,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 2162
+        },
+        {
+          "movie_id": 457,
+          "title": "Fugitive, The (1993)",
+          "rank": 5,
+          "score": 4.7419939041137695,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1515
+        },
+        {
+          "movie_id": 1210,
+          "title": "Star Wars: Episode VI - Return of the Jedi (1983)",
+          "rank": 7,
+          "score": 4.516998767852783,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 2040
+        },
+        {
+          "movie_id": 2000,
+          "title": "Lethal Weapon (1987)",
+          "rank": 11,
+          "score": 4.401403427124023,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1093
+        },
+        {
+          "movie_id": 150,
+          "title": "Apollo 13 (1995)",
+          "rank": 15,
+          "score": 4.1522016525268555,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 872
+        },
+        {
+          "movie_id": 3753,
+          "title": "Patriot, The (2000)",
+          "rank": 18,
+          "score": 4.043452262878418,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 703
+        },
+        {
+          "movie_id": 3578,
+          "title": "Gladiator (2000)",
+          "rank": 19,
+          "score": 4.007039546966553,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1318
+        }
+      ],
+      "left_mf_top20": [
+        {
+          "movie_id": 2916,
+          "title": "Total Recall (1990)",
+          "rank": 2,
+          "score": 4.744741439819336,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1181
+        },
+        {
+          "movie_id": 1097,
+          "title": "E.T. the Extra-Terrestrial (1982)",
+          "rank": 4,
+          "score": 4.364932537078857,
+          "test_rating": 4,
+          "test_label": "positive",
+          "train_positive_count": 1542
+        },
+        {
+          "movie_id": 587,
+          "title": "Ghost (1990)",
+          "rank": 5,
+          "score": 4.306133270263672,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 549
+        },
+        {
+          "movie_id": 1374,
+          "title": "Star Trek: The Wrath of Khan (1982)",
+          "rank": 9,
+          "score": 4.065023422241211,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 958
+        },
+        {
+          "movie_id": 454,
+          "title": "Firm, The (1993)",
+          "rank": 11,
+          "score": 3.8416519165039062,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 430
+        },
+        {
+          "movie_id": 1265,
+          "title": "Groundhog Day (1993)",
+          "rank": 14,
+          "score": 3.7423367500305176,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1541
+        },
+        {
+          "movie_id": 1408,
+          "title": "Last of the Mohicans, The (1992)",
+          "rank": 18,
+          "score": 3.5099167823791504,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 614
+        },
+        {
+          "movie_id": 1240,
+          "title": "Terminator, The (1984)",
+          "rank": 20,
+          "score": 3.4779253005981445,
+          "test_rating": null,
+          "test_label": "unobserved",
+          "train_positive_count": 1585
+        }
+      ],
+      "test_items": [
+        {
+          "movie_id": 1097,
+          "title": "E.T. the Extra-Terrestrial (1982)",
+          "test_rating": 4,
+          "test_label": "positive",
+          "mf_rank": 4,
+          "lightgcn_rank": 31,
+          "rank_gain": -27
+        }
+      ]
+    }
+  ],
+  "legacy_candidates": [
+    {
+      "user_id": 911,
+      "mean_ndcg20": {
+        "mf_bpr": 0.08465411487737705,
+        "lightgcn_bpr": 0.40095278672553547
+      },
+      "mean_difference": 0.3162986718481584,
+      "win_rank": 3,
+      "loss_rank": 771,
+      "selected": false
+    },
+    {
+      "user_id": 1285,
+      "mean_ndcg20": {
+        "mf_bpr": 0.27065458496544686,
+        "lightgcn_bpr": 0.04901344688880338
+      },
+      "mean_difference": -0.22164113807664348,
+      "win_rank": 770,
+      "loss_rank": 4,
+      "selected": false
+    }
+  ],
+  "details": {
+    "path": "runs/issue7/per-user.jsonl",
+    "sha256": "b4c83c5b2a39abe83c74fa2e6eabcab452e945f7a457ef2078f2bf8283381ba5"
+  }
+}
