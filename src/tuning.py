@@ -209,18 +209,50 @@ def validate_run(
     return run
 
 
-def validate_ledger(trials: list[dict[str, Any]], data: TuningData) -> None:
+def validate_ledger(
+    trials: list[dict[str, Any]],
+    data: TuningData,
+    *,
+    expected_trials: tuple[tuple["TuningCandidate", int], ...] | None = None,
+) -> None:
     """Require the complete predeclared grid and agreement with every run artifact."""
-    expected = {(c.model, c.learning_rate, c.regularization, seed) for c, seed in tuning_trials()}
+    expected = set(tuning_trials() if expected_trials is None else expected_trials)
     seen = set()
     for trial in trials:
-        key = (trial["model"], trial["learning_rate"], trial["regularization"], trial["seed"])
         path = Path(trial["output_dir"])
+        candidate = TuningCandidate(
+            trial["model"],
+            trial["learning_rate"],
+            trial["regularization"],
+            trial.get("alpha"),
+            trial.get("beta"),
+            trial.get("gamma"),
+        )
+        key = (candidate, trial["seed"])
         if key not in expected or key in seen:
             raise ValueError(f"{path}: unexpected or duplicate tuning combination {key}")
         seen.add(key)
+        if "label" in trial or candidate.model == LIGHTGCNPP_TUNING_MODEL:
+            _require(trial.get("label"), candidate.label, path, "ledger.label")
         _require(trial.get("status"), "completed", path, "ledger.status")
-        run = validate_run(path, TuningCandidate(*key[:3]), key[3], data)
+    missing = expected - seen
+    if missing:
+        combinations = sorted((candidate.label, seed) for candidate, seed in missing)
+        raise ValueError(
+            f"incomplete tuning grid: {len(seen)}/{len(expected)}; "
+            f"missing combinations: {combinations}"
+        )
+    for trial in trials:
+        path = Path(trial["output_dir"])
+        candidate = TuningCandidate(
+            trial["model"],
+            trial["learning_rate"],
+            trial["regularization"],
+            trial.get("alpha"),
+            trial.get("beta"),
+            trial.get("gamma"),
+        )
+        run = validate_run(path, candidate, trial["seed"], data)
         for field in (
             "validation",
             "best_epoch",
@@ -230,11 +262,6 @@ def validate_ledger(trials: list[dict[str, Any]], data: TuningData) -> None:
             "checkpoint_sha256",
         ):
             _require(trial.get(field), run.get(field), path, f"ledger.{field}")
-    missing = expected - seen
-    if missing:
-        raise ValueError(
-            f"incomplete tuning grid: {len(seen)}/36; missing combinations: {sorted(missing)}"
-        )
 
 
 @dataclass(frozen=True)

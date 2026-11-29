@@ -194,7 +194,8 @@ not automatically better under this temporal split and evaluation protocol.
 
 The defaults above were not tuned. The separate, predeclared search in
 [lightgcnpp-tuning-spec.md](lightgcnpp-tuning-spec.md) gives LightGCN++ 18
-validation trials over nine `α`/`β`/`γ` points at the corrected LightGCN learning
+validation trials over nine `α`/`β`/`γ` points (excluding the joint paper-default
+combination) at the corrected LightGCN learning
 rate `1e-3` and L2 `1e-3`. This matches the 18 validation trials that selected
 corrected LightGCN in the fair-tuning comparison. The selected point is
 `α=0.6`, `β=0.0`, `γ=0.5`, with validation NDCG@20 `0.1826 ± 0.0005` (LightGCN:

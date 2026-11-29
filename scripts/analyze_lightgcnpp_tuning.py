@@ -14,8 +14,11 @@ from pathlib import Path
 from typing import Any, cast
 
 import numpy as np
+from src.data.processed import load_processed_splits
+from src.data.splitting import TEST
+from src.evaluation.metrics import evaluate_per_user
 from src.evaluation.paired import exact_users
-from src.training.artifacts import write_json
+from src.models.popularity import Popularity
 from src.tuning import (
     FINAL_SEEDS,
     LIGHTGCNPP_FIXED_L2,
@@ -30,11 +33,19 @@ from src.tuning import (
     TUNING_REGULARIZATION_ON,
     TUNING_SEEDS,
     TuningCandidate,
+    TuningData,
     lightgcnpp_candidates,
+    lightgcnpp_trials,
     select_lightgcnpp_candidate,
+    tuning_data,
+    validate_ledger,
+    validate_run,
 )
 
 from scripts.analyze_results import _paired_bootstrap, _wilcoxon_signed_rank
+from scripts.analyze_tuning import _write_outputs
+from scripts.train import _evaluation_split
+from scripts.tune import _spec
 
 ROOT = Path(__file__).resolve().parents[1]
 METRICS = ("recall@10", "recall@20", "ndcg@10", "ndcg@20")
@@ -54,18 +65,6 @@ def _load_ledger(path: Path) -> dict[str, Any]:
     if not path.is_file():
         raise FileNotFoundError(f"missing tuning ledger: {path}")
     return cast(dict[str, Any], json.loads(path.read_text(encoding="utf-8")))
-
-
-def _verify_no_test_metrics(trials: list[dict[str, Any]]) -> None:
-    for trial in trials:
-        if trial["status"] != "completed":
-            continue
-        path = Path(trial["output_dir"]) / "metrics.json"
-        if not path.is_file():
-            raise FileNotFoundError(f"missing tuning metrics: {path}")
-        run = json.loads(path.read_text(encoding="utf-8"))
-        if "test" in run or "test_per_user" in run:
-            raise ValueError(f"tuning artifact contains test metrics: {path}")
 
 
 def _aggregate(
@@ -155,22 +154,21 @@ def _train_command(candidate: TuningCandidate, output_dir: Path, seed: int) -> s
     )
 
 
-def _load_final_runs(root: Path, model: str) -> list[dict[str, Any]]:
+def _load_final_runs(
+    root: Path, candidate: TuningCandidate, data: TuningData, test_users: set[int]
+) -> list[dict[str, Any]]:
     runs: list[dict[str, Any]] = []
     for seed in FINAL_SEEDS:
-        path = _final_run_dir(root, model, seed) / "metrics.json"
+        path = _final_run_dir(root, candidate.model, seed) / "metrics.json"
         if not path.is_file():
-            raise FileNotFoundError(f"missing final test metrics: {path}")
-        run = json.loads(path.read_text(encoding="utf-8"))
-        if run.get("seed") != seed or run.get("model") != model:
-            raise ValueError(f"{path}: mismatched seed or model")
-        if run.get("regularization_on") != "initial":
-            raise ValueError(f"{path}: expected initial-embedding L2")
-        if "test_per_user" not in run:
-            raise ValueError(f"{path}: explicit test evaluation required")
-        if len(run["test_per_user"]) != 773:
-            raise ValueError(f"{path}: expected 773 test users")
-        runs.append(run)
+            continue
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        has_test = "test" in payload or "test_per_user" in payload
+        run = validate_run(
+            path.parent, candidate, seed, data, test_users=test_users if has_test else None
+        )
+        if has_test:
+            runs.append(run)
     return runs
 
 
@@ -221,6 +219,8 @@ def main() -> None:
         default=ROOT / "runs" / "tuning_lightgcnpp" / "ledger.json",
     )
     parser.add_argument("--final-runs", type=Path, default=ROOT / "runs" / "issue10")
+    parser.add_argument("--data-dir", type=Path, default=ROOT / "data/processed/ml-1m")
+    parser.add_argument("--manifest", type=Path, default=ROOT / "data/manifest.yaml")
     parser.add_argument(
         "--selection-output",
         type=Path,
@@ -235,7 +235,10 @@ def main() -> None:
 
     ledger = _load_ledger(args.ledger)
     trials: list[dict[str, Any]] = ledger["trials"]
-    _verify_no_test_metrics(trials)
+    if ledger.get("spec") != _spec("lightgcnpp"):
+        raise ValueError(f"{args.ledger}: spec differs from the fixed LightGCN++ tuning protocol")
+    data = tuning_data(args.data_dir, args.manifest)
+    validate_ledger(trials, data, expected_trials=lightgcnpp_trials())
 
     aggregates, incomplete = _aggregate(trials)
     if not aggregates:
@@ -297,7 +300,6 @@ def main() -> None:
         },
         "failed_trials": [trial for trial in trials if trial["status"] != "completed"],
     }
-    write_json(args.selection_output, selection_payload)
 
     report = [
         "# LightGCN++ validation-tuning results (exploratory)",
@@ -380,41 +382,46 @@ def main() -> None:
         ]
     )
 
-    final_available = all(
-        (_final_run_dir(args.final_runs, model, seed) / "metrics.json").is_file()
-        for model in (BASELINE_MODEL, LIGHTGCNPP_TUNING_MODEL)
-        for seed in FINAL_SEEDS
+    final_candidates = (
+        TuningCandidate(BASELINE_MODEL, LIGHTGCNPP_FIXED_LEARNING_RATE, LIGHTGCNPP_FIXED_L2),
+        selected.candidate,
     )
-    if final_available:
+    final_paths = [
+        _final_run_dir(args.final_runs, candidate.model, seed) / "metrics.json"
+        for candidate in final_candidates
+        for seed in FINAL_SEEDS
+    ]
+    final_runs: dict[str, list[dict[str, Any]]] = {}
+    if any(path.is_file() for path in final_paths):
+        splits = load_processed_splits(args.data_dir)
+        test_users = set(
+            evaluate_per_user(
+                _evaluation_split(splits),
+                Popularity.from_train(splits.train, splits.catalog_ids),
+                period=TEST,
+            )
+        )
+        if len(test_users) != 773:
+            raise ValueError(
+                f"{args.data_dir}: expected 773 canonical test users, got {len(test_users)}"
+            )
         final_runs = {
-            model: _load_final_runs(args.final_runs, model)
-            for model in (BASELINE_MODEL, LIGHTGCNPP_TUNING_MODEL)
+            candidate.model: _load_final_runs(args.final_runs, candidate, data, test_users)
+            for candidate in final_candidates
         }
-        all_final_runs = [run for runs in final_runs.values() for run in runs]
-        data_hashes = {json.dumps(run["data_sha256"], sort_keys=True) for run in all_final_runs}
-        manifest_hashes = {run["manifest_sha256"] for run in all_final_runs}
-        if len(data_hashes) != 1 or len(manifest_hashes) != 1:
-            raise ValueError("final runs do not share the same data and manifest provenance")
-        for run in final_runs[LIGHTGCNPP_TUNING_MODEL]:
-            config = run["model_config"]
-            assert selected.candidate.alpha is not None
-            assert selected.candidate.beta is not None
-            assert selected.candidate.gamma is not None
-            if (
-                config["alpha"] != selected.candidate.alpha
-                or config["beta"] != selected.candidate.beta
-                or config["gamma"] != selected.candidate.gamma
-            ):
-                raise ValueError(
-                    f"{run['seed']}: final LightGCN++ run does not use the selected point"
-                )
-        for run in final_runs[BASELINE_MODEL]:
-            config = run["training_config"]
-            if (
-                config["learning_rate"] != LIGHTGCNPP_FIXED_LEARNING_RATE
-                or config["regularization"] != LIGHTGCNPP_FIXED_L2
-            ):
-                raise ValueError(f"{run['seed']}: final LightGCN run does not use the fixed point")
+    evaluated = sum(len(runs) for runs in final_runs.values())
+    final_available = evaluated == len(final_paths)
+    if not final_available and args.report_output.is_file():
+        previous_report = args.report_output.read_text(encoding="utf-8")
+        if "Paired LightGCN++ minus corrected LightGCN on test NDCG@20:" in previous_report:
+            missing = [str(path) for path in final_paths if not path.is_file()]
+            raise ValueError(
+                f"{args.final_runs}: only {evaluated}/6 evaluated final runs; "
+                f"preserving the completed test report {args.report_output}; "
+                f"missing metrics: {missing}"
+            )
+    selection_payload["final_test_complete"] = final_available
+    if final_available:
         summaries = {model: _test_summary(runs) for model, runs in final_runs.items()}
         users = {
             model: _seed_averaged_users(runs, PRIMARY_METRIC) for model, runs in final_runs.items()
@@ -487,8 +494,9 @@ def main() -> None:
             ]
         )
 
-    args.report_output.parent.mkdir(parents=True, exist_ok=True)
-    args.report_output.write_text("\n".join(report) + "\n", encoding="utf-8")
+    _write_outputs(
+        args.selection_output, selection_payload, args.report_output, "\n".join(report) + "\n"
+    )
     print(f"wrote {args.selection_output}")
     print(f"wrote {args.report_output}")
     print(
