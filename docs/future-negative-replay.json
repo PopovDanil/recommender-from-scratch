@@ -1,0 +1,630 @@
+{
+  "seed": 42,
+  "explicit_negative_proportion": 0.5,
+  "manifest": "runs/imported-issue6/provenance/manifest.yaml",
+  "manifest_sha256": "b124044c533dd528894d87d5f45114263cd15c71c007560fb513e4c1c05eddd4",
+  "data_sha256": {
+    "train.csv": "3799531d49738a63210462f09cff9cf5fb17de78f137782781118a55a82dced1",
+    "validation.csv": "b22146e04a2f107ae7d85ab14a4b03ae44f82d8c6871f317d87527e0888ebba1",
+    "test.csv": "97c6d50120b41696b9c66b9decea731c8cf6a899fbd1bf4fe728d7ee98f6fd38",
+    "catalog.csv": "76e8002438391008005b6830fffbac97ebe234b302e307ee4a2997f974f23c70"
+  },
+  "source_git_commit": "3c247fae36f766133abfb48d1ed8059a8041b3d3",
+  "positive_users_sha256": "d8f62760a70939c9f22f6e4653aadd047032f186feb780831f45c2d344c9a2b2",
+  "positive_items_sha256": "d120329ad1cbeb578b51069084ecc16215080420daad3661d8bc23b61550f7d4",
+  "n_triplets_per_epoch": 523365,
+  "batch_size": 8192,
+  "row_index_convention": "0-based CSV data-row index, excluding the header",
+  "models": {
+    "mf_bpr": {
+      "best_epoch": 40,
+      "device": "cuda",
+      "metrics": "runs/imported-issue6/corrected/mf_bpr_p50/seed_42/metrics.json",
+      "metrics_sha256": "7ab8786972e2abf899e2f0d6a02a525b9d2c8cfb7c1b538663437149ef485b24",
+      "export": "runs/imported-issue6/exports/mf_bpr_p50_seed_42.jsonl",
+      "export_sha256": "a6a30967e087ad482d2261aac80c29ab12951ee437cc4847bc39d27f77f3dd77"
+    },
+    "lightgcn_bpr": {
+      "best_epoch": 48,
+      "device": "cuda",
+      "metrics": "runs/imported-issue6/corrected/lightgcn_bpr_p50/seed_42/metrics.json",
+      "metrics_sha256": "4c1e9ede3cbc22557b46ecdad2d9bfe8e263d43435010fdfb82b5f5d7a81d036",
+      "export": "runs/imported-issue6/exports/lightgcn_bpr_p50_seed_42.jsonl",
+      "export_sha256": "3ffe95f6134c8fb65fb13d68e574c58a5cc50a642a2b8dde9964107bf40c1a08"
+    }
+  },
+  "pairs": [
+    {
+      "user_id": 4079,
+      "movie_id": 3035,
+      "title": "Mister Roberts (1955)",
+      "test_rating": 4,
+      "models": {
+        "mf_bpr": {
+          "best_epoch": 40,
+          "rank": 7,
+          "events": [
+            {
+              "epoch": 30,
+              "positive_index": 347171,
+              "train_csv_row_index": 275496,
+              "user_id": 4079,
+              "positive_movie_id": 3654,
+              "negative_movie_id": 3035,
+              "positive_timestamp": 965442490,
+              "batch_1based": 5,
+              "offset_in_batch_0based": 1180
+            }
+          ]
+        },
+        "lightgcn_bpr": {
+          "best_epoch": 48,
+          "rank": 2,
+          "events": [
+            {
+              "epoch": 30,
+              "positive_index": 347171,
+              "train_csv_row_index": 275496,
+              "user_id": 4079,
+              "positive_movie_id": 3654,
+              "negative_movie_id": 3035,
+              "positive_timestamp": 965442490,
+              "batch_1based": 5,
+              "offset_in_batch_0based": 1180
+            }
+          ]
+        }
+      }
+    },
+    {
+      "user_id": 911,
+      "movie_id": 224,
+      "title": "Don Juan DeMarco (1995)",
+      "test_rating": 4,
+      "models": {
+        "mf_bpr": {
+          "best_epoch": 40,
+          "rank": 139,
+          "events": [
+            {
+              "epoch": 13,
+              "positive_index": 69188,
+              "train_csv_row_index": 751703,
+              "user_id": 911,
+              "positive_movie_id": 3671,
+              "negative_movie_id": 224,
+              "positive_timestamp": 975238012,
+              "batch_1based": 32,
+              "offset_in_batch_0based": 4554
+            },
+            {
+              "epoch": 13,
+              "positive_index": 69198,
+              "train_csv_row_index": 753690,
+              "user_id": 911,
+              "positive_movie_id": 1580,
+              "negative_movie_id": 224,
+              "positive_timestamp": 975256110,
+              "batch_1based": 35,
+              "offset_in_batch_0based": 6743
+            },
+            {
+              "epoch": 19,
+              "positive_index": 69416,
+              "train_csv_row_index": 756775,
+              "user_id": 911,
+              "positive_movie_id": 1088,
+              "negative_movie_id": 224,
+              "positive_timestamp": 975273869,
+              "batch_1based": 42,
+              "offset_in_batch_0based": 5969
+            },
+            {
+              "epoch": 24,
+              "positive_index": 69281,
+              "train_csv_row_index": 755671,
+              "user_id": 911,
+              "positive_movie_id": 1198,
+              "negative_movie_id": 224,
+              "positive_timestamp": 975268740,
+              "batch_1based": 10,
+              "offset_in_batch_0based": 6019
+            }
+          ]
+        },
+        "lightgcn_bpr": {
+          "best_epoch": 48,
+          "rank": 280,
+          "events": [
+            {
+              "epoch": 13,
+              "positive_index": 69188,
+              "train_csv_row_index": 751703,
+              "user_id": 911,
+              "positive_movie_id": 3671,
+              "negative_movie_id": 224,
+              "positive_timestamp": 975238012,
+              "batch_1based": 32,
+              "offset_in_batch_0based": 4554
+            },
+            {
+              "epoch": 13,
+              "positive_index": 69198,
+              "train_csv_row_index": 753690,
+              "user_id": 911,
+              "positive_movie_id": 1580,
+              "negative_movie_id": 224,
+              "positive_timestamp": 975256110,
+              "batch_1based": 35,
+              "offset_in_batch_0based": 6743
+            },
+            {
+              "epoch": 19,
+              "positive_index": 69416,
+              "train_csv_row_index": 756775,
+              "user_id": 911,
+              "positive_movie_id": 1088,
+              "negative_movie_id": 224,
+              "positive_timestamp": 975273869,
+              "batch_1based": 42,
+              "offset_in_batch_0based": 5969
+            },
+            {
+              "epoch": 24,
+              "positive_index": 69281,
+              "train_csv_row_index": 755671,
+              "user_id": 911,
+              "positive_movie_id": 1198,
+              "negative_movie_id": 224,
+              "positive_timestamp": 975268740,
+              "batch_1based": 10,
+              "offset_in_batch_0based": 6019
+            },
+            {
+              "epoch": 47,
+              "positive_index": 69230,
+              "train_csv_row_index": 753929,
+              "user_id": 911,
+              "positive_movie_id": 595,
+              "negative_movie_id": 224,
+              "positive_timestamp": 975257675,
+              "batch_1based": 4,
+              "offset_in_batch_0based": 7172
+            }
+          ]
+        }
+      }
+    },
+    {
+      "user_id": 1285,
+      "movie_id": 3039,
+      "title": "Trading Places (1983)",
+      "test_rating": 4,
+      "models": {
+        "mf_bpr": {
+          "best_epoch": 40,
+          "rank": 2,
+          "events": [
+            {
+              "epoch": 21,
+              "positive_index": 103325,
+              "train_csv_row_index": 843916,
+              "user_id": 1285,
+              "positive_movie_id": 3729,
+              "negative_movie_id": 3039,
+              "positive_timestamp": 976320424,
+              "batch_1based": 41,
+              "offset_in_batch_0based": 5352
+            },
+            {
+              "epoch": 23,
+              "positive_index": 103222,
+              "train_csv_row_index": 808609,
+              "user_id": 1285,
+              "positive_movie_id": 1283,
+              "negative_movie_id": 3039,
+              "positive_timestamp": 975915013,
+              "batch_1based": 10,
+              "offset_in_batch_0based": 6954
+            },
+            {
+              "epoch": 31,
+              "positive_index": 103216,
+              "train_csv_row_index": 792685,
+              "user_id": 1285,
+              "positive_movie_id": 3073,
+              "negative_movie_id": 3039,
+              "positive_timestamp": 975658296,
+              "batch_1based": 5,
+              "offset_in_batch_0based": 3759
+            },
+            {
+              "epoch": 35,
+              "positive_index": 102928,
+              "train_csv_row_index": 724479,
+              "user_id": 1285,
+              "positive_movie_id": 1228,
+              "negative_movie_id": 3039,
+              "positive_timestamp": 974967693,
+              "batch_1based": 40,
+              "offset_in_batch_0based": 7820
+            },
+            {
+              "epoch": 37,
+              "positive_index": 103311,
+              "train_csv_row_index": 843901,
+              "user_id": 1285,
+              "positive_movie_id": 3015,
+              "negative_movie_id": 3039,
+              "positive_timestamp": 976320355,
+              "batch_1based": 53,
+              "offset_in_batch_0based": 7920
+            }
+          ]
+        },
+        "lightgcn_bpr": {
+          "best_epoch": 48,
+          "rank": 25,
+          "events": [
+            {
+              "epoch": 21,
+              "positive_index": 103325,
+              "train_csv_row_index": 843916,
+              "user_id": 1285,
+              "positive_movie_id": 3729,
+              "negative_movie_id": 3039,
+              "positive_timestamp": 976320424,
+              "batch_1based": 41,
+              "offset_in_batch_0based": 5352
+            },
+            {
+              "epoch": 23,
+              "positive_index": 103222,
+              "train_csv_row_index": 808609,
+              "user_id": 1285,
+              "positive_movie_id": 1283,
+              "negative_movie_id": 3039,
+              "positive_timestamp": 975915013,
+              "batch_1based": 10,
+              "offset_in_batch_0based": 6954
+            },
+            {
+              "epoch": 31,
+              "positive_index": 103216,
+              "train_csv_row_index": 792685,
+              "user_id": 1285,
+              "positive_movie_id": 3073,
+              "negative_movie_id": 3039,
+              "positive_timestamp": 975658296,
+              "batch_1based": 5,
+              "offset_in_batch_0based": 3759
+            },
+            {
+              "epoch": 35,
+              "positive_index": 102928,
+              "train_csv_row_index": 724479,
+              "user_id": 1285,
+              "positive_movie_id": 1228,
+              "negative_movie_id": 3039,
+              "positive_timestamp": 974967693,
+              "batch_1based": 40,
+              "offset_in_batch_0based": 7820
+            },
+            {
+              "epoch": 37,
+              "positive_index": 103311,
+              "train_csv_row_index": 843901,
+              "user_id": 1285,
+              "positive_movie_id": 3015,
+              "negative_movie_id": 3039,
+              "positive_timestamp": 976320355,
+              "batch_1based": 53,
+              "offset_in_batch_0based": 7920
+            },
+            {
+              "epoch": 41,
+              "positive_index": 102683,
+              "train_csv_row_index": 677694,
+              "user_id": 1285,
+              "positive_movie_id": 3747,
+              "negative_movie_id": 3039,
+              "positive_timestamp": 974792774,
+              "batch_1based": 2,
+              "offset_in_batch_0based": 7926
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "epochs": [
+    {
+      "epoch": 1,
+      "raw_negatives_sha256": "fbd2e81b332e93fa864943f13446922c3aa34afdae7c63d72f90076054153fb2",
+      "batch_order_sha256": "c079060262a8b3c68bc961439f161c8592c8d5cf2d42e46bc6b3c07545d394bc",
+      "explicit_count": 256260
+    },
+    {
+      "epoch": 2,
+      "raw_negatives_sha256": "228f54fd3399e70bbfda981398179341c7e86a8fb7b82dbe411822de12bac7c5",
+      "batch_order_sha256": "11c3483969c3ad1310d729d4853ab957d59c752e789fdd0f1069b829325c87b4",
+      "explicit_count": 255686
+    },
+    {
+      "epoch": 3,
+      "raw_negatives_sha256": "62167760fb44be80d21b43162e264f005113bdfe0a9e7946baf0cd10d3b9ef19",
+      "batch_order_sha256": "e597ab9f6de82b1140e8e522f09228a5507c81c78fb665abe259c70a3ae6d0a0",
+      "explicit_count": 256303
+    },
+    {
+      "epoch": 4,
+      "raw_negatives_sha256": "b8f85d947d5ee12afaaf88bc076904aa568e287042d8f3be76e2d484b22560c8",
+      "batch_order_sha256": "44363f3caf561a2dc2f914d3ece1d0e0f894a39a45b084511c4f7c4bcc2275d1",
+      "explicit_count": 256496
+    },
+    {
+      "epoch": 5,
+      "raw_negatives_sha256": "cc67bfc2cab1d5d289b3edb4de2b402875d1440be238254481aa0be2cca37388",
+      "batch_order_sha256": "4a158eb38348136b72e9f42ab9e3b66a0b89b96d705825059f385c84c094777b",
+      "explicit_count": 256176
+    },
+    {
+      "epoch": 6,
+      "raw_negatives_sha256": "7e6ba340eb4e9f6f400d58266d0c9b6670f30ee3af7a8976be57ef57393bdcfd",
+      "batch_order_sha256": "15c3bba94ffd2294be4023859289c9baf5f22c36847ecb14510c6fc407d75768",
+      "explicit_count": 255918
+    },
+    {
+      "epoch": 7,
+      "raw_negatives_sha256": "e958d6cd5d7bf79349305eb36cdb429001deca6de150ba2373413d3d6dcc73c9",
+      "batch_order_sha256": "50f4b8731696e4f2c88d7606b9581e77bd10c1f58a42fa3c04f7b16315f0ab61",
+      "explicit_count": 255648
+    },
+    {
+      "epoch": 8,
+      "raw_negatives_sha256": "5732ff03d9e71fb3647a7ff8f5e2e745b44ccf254d86c087f629dcbb68003b3d",
+      "batch_order_sha256": "6f36959d493377f5c0205dc9619498497d9385a398061da61a90e15f5f197b76",
+      "explicit_count": 256002
+    },
+    {
+      "epoch": 9,
+      "raw_negatives_sha256": "d0f3d4b7c76993ca513a228d1d7dd1904552b2a7191e6dd302432eb9dd3eeaff",
+      "batch_order_sha256": "34333f1fa328c65a43dee4e940bf3164bfdc2b1a61c17204b19ebbb908e0f66e",
+      "explicit_count": 256919
+    },
+    {
+      "epoch": 10,
+      "raw_negatives_sha256": "e7c0f8d5dc9649939f2e9104ff7f3a8037efa178c61ce67d5dd932295cba2415",
+      "batch_order_sha256": "245c30652fa75ac9c97e27e1a9148e686ff76594cd1a09cee31e3f33173f391a",
+      "explicit_count": 255913
+    },
+    {
+      "epoch": 11,
+      "raw_negatives_sha256": "9ac6c031963822133fe2653c698361cffc6cf3fcf68f20378f7a92a5ba4008c8",
+      "batch_order_sha256": "80e56aef9e8ea37d90c9f18f4cc53501634748fa1cd2a8519169ff957a715a0e",
+      "explicit_count": 256497
+    },
+    {
+      "epoch": 12,
+      "raw_negatives_sha256": "4b2147b0ca54744a919e323255c1add0e7f6fdec78da5d7731e5f76070d83752",
+      "batch_order_sha256": "9a216bc138133a3f54915db3591b54bbd3d5900477c910f45ae9c9bbb21ec72b",
+      "explicit_count": 256821
+    },
+    {
+      "epoch": 13,
+      "raw_negatives_sha256": "164f28bb67b18197ae6fec53b2b3888045603f3eadc535f24174e6a50536a615",
+      "batch_order_sha256": "7d039566587e78598ceb8a7a199e6af3eb342ef3ecd18083fd551121af6ea8cc",
+      "explicit_count": 256008
+    },
+    {
+      "epoch": 14,
+      "raw_negatives_sha256": "90886b237c0866f0bc24580dada32f745fac043eac74b25c2a1210db84f1c225",
+      "batch_order_sha256": "00c23999ba4eb7beae10cf087c4e060712de9eeb4d315c94e3b7af7789271f67",
+      "explicit_count": 256228
+    },
+    {
+      "epoch": 15,
+      "raw_negatives_sha256": "a2574e4f5982ee7253b18b1995501aa0e6e441e14d756a9bd28cac8e0323fe37",
+      "batch_order_sha256": "e99600c69d55db9e211517053429f1f5ff15e35c52cf4889bb82a787878f7db0",
+      "explicit_count": 255802
+    },
+    {
+      "epoch": 16,
+      "raw_negatives_sha256": "ef664ff3b6837faf2da5131844c9b7f25578b6c67b98d77d1fa89bd5010fc4db",
+      "batch_order_sha256": "98bd1083fa46f74a27cb8bd57cf69a1d06e245514839fe121cc630c354f0b997",
+      "explicit_count": 255838
+    },
+    {
+      "epoch": 17,
+      "raw_negatives_sha256": "53b244874b8f6f41abca9e0738b48196d6c9257966e2cecacf9f997603cf012c",
+      "batch_order_sha256": "b1e77676219d5498a19270ae99d2cbfad5692ee998c4a9816635f035fb08cf71",
+      "explicit_count": 255687
+    },
+    {
+      "epoch": 18,
+      "raw_negatives_sha256": "b8d4473e44e8a482434bc5341b99bacb9919a57ebe7e07bbec154cde0cb97b42",
+      "batch_order_sha256": "f0929236f6fb7b1573eba80256567447caff8142c9e4bebc9b3bbec83058b8a9",
+      "explicit_count": 255916
+    },
+    {
+      "epoch": 19,
+      "raw_negatives_sha256": "fe6ae75a905548555ba41ac6fcee04e92e3dd6a98084c619140705b95e02fbc5",
+      "batch_order_sha256": "ca794ce9cbf35b869d5b5ddb25e5289bf70eaccd94d532d8fba3ce2bf2b44a49",
+      "explicit_count": 256380
+    },
+    {
+      "epoch": 20,
+      "raw_negatives_sha256": "2695194e517103c63448a63716ef7a3a4c1584f30a07eb6ab7297eaaecd2eaa9",
+      "batch_order_sha256": "491f114ced1db84e22268a3fcc4963656e805b79d3f3895be00970b61068cae5",
+      "explicit_count": 255518
+    },
+    {
+      "epoch": 21,
+      "raw_negatives_sha256": "a096d8ee47d5da1fc9413f5a8aa41da057fda79dff524b115a06a836fe9c057a",
+      "batch_order_sha256": "1c2065004afdacfc0db1422f18f6f98e88f85758f08a01c6f77819c05c0b438d",
+      "explicit_count": 255936
+    },
+    {
+      "epoch": 22,
+      "raw_negatives_sha256": "096b2d0610862457128a588c1544fe54a1df18864931ee0766490bd1b6a6054a",
+      "batch_order_sha256": "74457984a40f3b9fd1ae1d011f38a486d3dea375b8d3009393398cd600d0ff2a",
+      "explicit_count": 255524
+    },
+    {
+      "epoch": 23,
+      "raw_negatives_sha256": "a71927065b9af014c014636e38033e27713f7126e666e5ba2fd2ca07b8b7bc53",
+      "batch_order_sha256": "77c0965caf86bc58a1ac0a857aee2405e51ae58c4505a1622c3456f3b9024d7d",
+      "explicit_count": 256042
+    },
+    {
+      "epoch": 24,
+      "raw_negatives_sha256": "db362073224164daa7ea156e27e650f9a2c060ba9d0bcc27701326d77d0d2d57",
+      "batch_order_sha256": "33b39af4698c51f4608962365dbb77325fe49d9cf8b498ce75fcb9a8c22069ac",
+      "explicit_count": 255604
+    },
+    {
+      "epoch": 25,
+      "raw_negatives_sha256": "d1b8799044d01d3fe0663c6abfc37868694695006b5bf8e1b144261fd48ea9dd",
+      "batch_order_sha256": "6133a3c068a7aa46fe5d386c9d5d46ab4c028c2f6402cbcd29dcccc39e98fe88",
+      "explicit_count": 256137
+    },
+    {
+      "epoch": 26,
+      "raw_negatives_sha256": "215a7e5c9996dbb0a389a0a7c8dad9b61d8f07776d6b01d928ee6bcfd96f6e20",
+      "batch_order_sha256": "6138a97d00199a7409694df9cb0a55d2541ec786146376dc9c5cf73566bc5469",
+      "explicit_count": 255352
+    },
+    {
+      "epoch": 27,
+      "raw_negatives_sha256": "1761397b782f15b4421c29cb0eba810436875db1c8cf251f79811c4cd19827b8",
+      "batch_order_sha256": "fda99128909d3f6840775ac7d79151abfe97e335d1af879fe0efc304e733a0dc",
+      "explicit_count": 256110
+    },
+    {
+      "epoch": 28,
+      "raw_negatives_sha256": "8b4da77fc40c6877fe91ef8d4abd0235a799f48c9119c31e3a68f5b7b19f8fd2",
+      "batch_order_sha256": "e7ba83785c230a0a9d7977ea4a43bd4203d44df1189bed971a5d46889e68e45e",
+      "explicit_count": 256877
+    },
+    {
+      "epoch": 29,
+      "raw_negatives_sha256": "6fd5f0f85a86facc580461eef54d15b3a060e84246f368b3b6315c1d4609518c",
+      "batch_order_sha256": "2a670ade485eb6fc2a3cc4fc19bcec0ff138a13fca17b7275a0383ba3f606ece",
+      "explicit_count": 255877
+    },
+    {
+      "epoch": 30,
+      "raw_negatives_sha256": "611f184e5e9285f47e6e526feceaa3b15e1a2e736904ae51399b44ebe101a312",
+      "batch_order_sha256": "e6a85dfbf4b1c1a129b1ef0ef2bd9622ec33b7af1ecb5ea3eb394c457e2cbbe1",
+      "explicit_count": 256229
+    },
+    {
+      "epoch": 31,
+      "raw_negatives_sha256": "e23f1b373ab3801644d882ca647728bf88618b0c60eb2aa6960f5227c7f9514c",
+      "batch_order_sha256": "8760c68c1797f41695ddd0ecad1f1812703215e39b567dafcb1f67b046ab8395",
+      "explicit_count": 256306
+    },
+    {
+      "epoch": 32,
+      "raw_negatives_sha256": "ecddd0d6d1328e18bd2f86cb2460bfb3a636b0c9e68e25c34a1b796a433fcbc8",
+      "batch_order_sha256": "4509f0b6f9a752e892cad336d1a4227033a36d35b4152f92140703ab9850e86a",
+      "explicit_count": 256069
+    },
+    {
+      "epoch": 33,
+      "raw_negatives_sha256": "5ba2cae2ed0f86f31c1575ddbf14b2c74c17cae18cfb1d21a3a176cfc1cf847c",
+      "batch_order_sha256": "29221a87031f363b2ea3652c5028651e6b635cfe73cc430ad11a1395efa05169",
+      "explicit_count": 256377
+    },
+    {
+      "epoch": 34,
+      "raw_negatives_sha256": "c129abb184e1deb5eb1f62d1d200c9acc7d56aa894b25b557ca3ad75fc99bff7",
+      "batch_order_sha256": "2a6103d8425ac7066065e2bf4a5c9e24ed0ce5fba6daa9f8dcd28f414ac1b2b1",
+      "explicit_count": 256109
+    },
+    {
+      "epoch": 35,
+      "raw_negatives_sha256": "619a6de9b0cd53db641a905cbafdc58a1b774fd4fa99a5918b89e9749443d4fd",
+      "batch_order_sha256": "3e9f0db55c97dd3e33d3fcf485a0a565416d2b342fbd3446a4a6dfc45c2e0784",
+      "explicit_count": 255729
+    },
+    {
+      "epoch": 36,
+      "raw_negatives_sha256": "c2c2a26e7f23206fa8ba800ee62e7dbc3a6968eefae400331b1f5efcff4c3a61",
+      "batch_order_sha256": "ccac67b7aeb4a96d30194bb098091a7c6ec294fd10567ea17a82262fd9c83292",
+      "explicit_count": 255666
+    },
+    {
+      "epoch": 37,
+      "raw_negatives_sha256": "129ab1d6a7ac2c0243b7c14a1206e5a836444a0b08e031452a622643c8ee57af",
+      "batch_order_sha256": "30fb06a9a938178e96f547fc148778f9794278f9db352d427c6cced6ed0be80c",
+      "explicit_count": 256113
+    },
+    {
+      "epoch": 38,
+      "raw_negatives_sha256": "fd104c310a5c5a3735367d8cfeb212b1030e6da0a532dc3ac66b453d7b948876",
+      "batch_order_sha256": "0e131dbd945e4362f8b7ae8119d7355641dfcc6c7f65037d3a22fb0078d24ad0",
+      "explicit_count": 256127
+    },
+    {
+      "epoch": 39,
+      "raw_negatives_sha256": "8ec9743930ad0281c48a042e6c60e6d6ccbc28eb9f1660f1d38a59e1a2620ba5",
+      "batch_order_sha256": "153af69c202800b70cac335b6cffa1c014d6b643a4ccc98a63a5c09f305708c1",
+      "explicit_count": 255426
+    },
+    {
+      "epoch": 40,
+      "raw_negatives_sha256": "ee5aedc25a2f880b0a9323f682362fbf363cba6c6da7bfcead5c02e22f1c6c14",
+      "batch_order_sha256": "d871b8988ce23ae05a5502ac373cb8ab91389ec78632142f0eb209044d28108b",
+      "explicit_count": 256377
+    },
+    {
+      "epoch": 41,
+      "raw_negatives_sha256": "649bb39a362816be505b44ff027adc1eede993267a2df21b69ac05dd8a4debcf",
+      "batch_order_sha256": "0561af0a6f83614fa7a4d3bf292d34d055a57fcd75f383f6e4b63f9bed4f9308",
+      "explicit_count": 256719
+    },
+    {
+      "epoch": 42,
+      "raw_negatives_sha256": "f5bb1db617e4ecdda4e7374a28232738821c66cb46a2768252f869e3da555d1a",
+      "batch_order_sha256": "32a6ae577a0175eb11004f41f4ac359f3eb3eb5833fc76a3e6c8e9d67a7e3137",
+      "explicit_count": 256110
+    },
+    {
+      "epoch": 43,
+      "raw_negatives_sha256": "b8431de17bfda44f007cc2faa87bf051ecf475e2fb19ef7a7744b2af2aa8754c",
+      "batch_order_sha256": "4440ba2f2b33a1ac21ffeb28e9015851d54da4bbdfa79939fae45c5096f63232",
+      "explicit_count": 255961
+    },
+    {
+      "epoch": 44,
+      "raw_negatives_sha256": "0c1044ee4e90a24821778536ebcf2bb79df00fb890d938ff678689d822875dbd",
+      "batch_order_sha256": "21bbaf3396f252e4ea38889c13ec9d13e9ba7de3576499e7f45082b96033fa6c",
+      "explicit_count": 256201
+    },
+    {
+      "epoch": 45,
+      "raw_negatives_sha256": "e0f30ae1de2ca9280c757799e1b3376715318957214cb7948656ed029ab1fe86",
+      "batch_order_sha256": "ffe62a6fac51862cb9294e17deb19401ed6943d0e3375ba166ad589f92c4d273",
+      "explicit_count": 255950
+    },
+    {
+      "epoch": 46,
+      "raw_negatives_sha256": "51046caa38dfce3d6088e75873f6bc339cc6bb415f6808c1cdf37bec0df846e0",
+      "batch_order_sha256": "3e90fcf0aaead04a92ca37ed12dba76300afd610ac5d4e5e73e3895a8b27f1d3",
+      "explicit_count": 255959
+    },
+    {
+      "epoch": 47,
+      "raw_negatives_sha256": "780f6b3baf43e1ab29107b6e64dd394c39d406eca9e9e76e9409be884f2ae4f8",
+      "batch_order_sha256": "980ded46cfac3eae62702fdb05693b65d39bf9bb04a36f8744ad112ced44464a",
+      "explicit_count": 255625
+    },
+    {
+      "epoch": 48,
+      "raw_negatives_sha256": "e54b502f9a6c3620a3fe93a4e4a3083e55b41602c4455f6ef47b68b6d29d8f60",
+      "batch_order_sha256": "572c5db16b8f5400104ff68dd5790e7f1e7478e0e85c94910ae5eba8a1ec2883",
+      "explicit_count": 256145
+    }
+  ]
+}
