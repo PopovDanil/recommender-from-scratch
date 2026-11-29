@@ -1,0 +1,64 @@
+{
+  "label": "post-hoc diagnostic using future movie identity; not a production sampling rule",
+  "user_id": 4079,
+  "movie_id": 3035,
+  "seed": 42,
+  "explicit_negative_proportion": 0.5,
+  "fixed_epoch": 40,
+  "replacement_movie_id": 2,
+  "replacement_rule": "smallest catalog ID with no training rating for user 4079, excluding 3035",
+  "environment": {
+    "python": "3.12.7",
+    "numpy": "2.5.4",
+    "torch": "2.15.0+cu132",
+    "device": "cpu",
+    "torch_threads": 2,
+    "uv_lock_sha256": "7ac7000f2039f68c68b614cc153ddc460c611735cbd016b395d5cc0886544e79"
+  },
+  "replay": "docs/future-negative-replay.json",
+  "replay_sha256": "fc37d9e23a576dad090e41a1fd23dd256375d66bb03a305d59a0808b80ccf4c0",
+  "data_sha256": {
+    "train.csv": "3799531d49738a63210462f09cff9cf5fb17de78f137782781118a55a82dced1",
+    "validation.csv": "b22146e04a2f107ae7d85ab14a4b03ae44f82d8c6871f317d87527e0888ebba1",
+    "test.csv": "97c6d50120b41696b9c66b9decea731c8cf6a899fbd1bf4fe728d7ee98f6fd38",
+    "catalog.csv": "76e8002438391008005b6830fffbac97ebe234b302e307ee4a2997f974f23c70"
+  },
+  "manifest_sha256": "b124044c533dd528894d87d5f45114263cd15c71c007560fb513e4c1c05eddd4",
+  "control": {
+    "rank": {
+      "rank": 7,
+      "score": 3.482511043548584,
+      "candidate_count": 3060
+    },
+    "checkpoint_sha256": "0745217556092b3be98689f298e48f22775e77c57c500f1b2d8da2b9089ffdd3",
+    "metrics": "runs/corrected/mf_bpr_p50/seed_42/metrics.json",
+    "metrics_sha256": "cad9c6dbc1411f9e83218e99b37d766196733fc88f6f3de434e98a6dcf7563f7",
+    "checkpoint": "runs/corrected/mf_bpr_p50/seed_42/best.pt",
+    "reused": true
+  },
+  "intervention": {
+    "rank": {
+      "rank": 7,
+      "score": 3.5073111057281494,
+      "candidate_count": 3060
+    },
+    "checkpoint": "runs/issue3/intervention/fixed.pt",
+    "checkpoint_sha256": "f6439e003ceb2443fbed1b62f49295bbb99f2596e3973cb6cee7748a7c862941",
+    "changes": [
+      {
+        "epoch": 30,
+        "positive_index": 347171,
+        "replacement": 2
+      }
+    ]
+  },
+  "prefix_verification": {
+    "epochs": 29,
+    "epoch_reports_exactly_equal": true,
+    "all_raw_epoch_samples_match_replay": true,
+    "positive_order": "unchanged NegativeSampler arrays",
+    "batch_order": "unchanged train_bpr, independent default_rng(seed).permutation",
+    "state_hashes": "runs/issue3/intervention/diagnostic.json",
+    "limitation": "Historical control has epoch reports but no intermediate parameter hashes."
+  }
+}
