@@ -1,9 +1,10 @@
 # Stage 2 results: MF + BPR vs LightGCN + BPR
 
 This report covers the six proposal configurations, the most-popular baseline, the
-corrected-versus-legacy LightGCN L2 comparison and a three-configuration LightGCN++
-extension. All numbers are full-catalog ranking metrics on the frozen temporal split,
-averaged equally over eligible users. Each configuration uses seeds 42, 43 and 44;
+corrected-versus-legacy LightGCN L2 comparison, a three-configuration LightGCN++
+extension and a separate exploratory matched-budget LightGCN++ tuning search. All
+numbers are full-catalog ranking metrics on the frozen temporal split, averaged
+equally over eligible users. Each configuration uses seeds 42, 43 and 44;
 tables report mean ± sample standard deviation across seeds.
 
 The LightGCN implementation is described in [lightgcn.md](lightgcn.md); LightGCN++
@@ -188,6 +189,30 @@ significantly worse at 25% and statistically indistinguishable at 0% and 50%. Th
 does not rule out the architecture: `α`, `β` and `γ` are dataset-dependent and were
 not tuned here. The result mainly shows that the paper's recommended defaults are
 not automatically better under this temporal split and evaluation protocol.
+
+### Exploratory matched-budget tuning
+
+The defaults above were not tuned. The separate, predeclared search in
+[lightgcnpp-tuning-spec.md](lightgcnpp-tuning-spec.md) gives LightGCN++ 18
+validation trials over nine `α`/`β`/`γ` points at the corrected LightGCN learning
+rate `1e-3` and L2 `1e-3`. This matches the 18 validation trials that selected
+corrected LightGCN in the fair-tuning comparison. The selected point is
+`α=0.6`, `β=0.0`, `γ=0.5`, with validation NDCG@20 `0.1826 ± 0.0005` (LightGCN:
+`0.1834 ± 0.0002`). All unsuccessful points and the full trial table are in
+[lightgcnpp-tuning-results.md](lightgcnpp-tuning-results.md).
+
+The locked configurations were retrained for seeds 42, 43 and 44:
+
+| Model | Selected point | Test NDCG@20 |
+| --- | --- | ---: |
+| LightGCN + BPR | LR 1e-3, L2 1e-3 | 0.1977 ± 0.0004 |
+| LightGCN++ tuned | `α=0.6`, `β=0.0`, `γ=0.5` | 0.1997 ± 0.0014 |
+
+Paired LightGCN++ minus LightGCN on test NDCG@20 is `+0.0019`, 95% paired
+bootstrap CI `[−0.0008, +0.0046]`, Wilcoxon p = 0.095. The point estimate is
+slightly higher, but the interval includes zero and the models are not
+statistically distinguishable under this budget. This exploratory result is not
+part of the prespecified confirmatory family.
 
 ## Results by user activity
 

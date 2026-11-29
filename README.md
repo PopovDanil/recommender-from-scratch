@@ -32,4 +32,6 @@ See [the experiment workflow](docs/experiment-workflow.md) for collision-safe
 validation runs, explicit final evaluation, fair validation tuning, ranking export
 and popularity analysis. The controlled comparison is in `docs/results.md`; the
 separate equal-tuning-budget comparison is in `docs/tuning-results.md`, with its
-predeclared search space in `docs/tuning-spec.md`.
+predeclared search space in `docs/tuning-spec.md`. The exploratory LightGCN++
+tuning search and its matched-budget comparison are in
+`docs/lightgcnpp-tuning-spec.md` and `docs/lightgcnpp-tuning-results.md`.

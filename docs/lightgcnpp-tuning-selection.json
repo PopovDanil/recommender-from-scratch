@@ -1,0 +1,213 @@
+{
+  "spec": {
+    "model": "lightgcnpp_bpr",
+    "tuning_seeds": [
+      1001,
+      1002
+    ],
+    "alpha_values": [
+      0.5,
+      0.6,
+      0.75
+    ],
+    "beta_values": [
+      0.5,
+      0.0,
+      -0.1
+    ],
+    "gamma_values": [
+      0.0,
+      0.2,
+      0.5
+    ],
+    "points": [
+      [
+        0.5,
+        0.5,
+        0.0
+      ],
+      [
+        0.5,
+        0.0,
+        0.2
+      ],
+      [
+        0.5,
+        -0.1,
+        0.5
+      ],
+      [
+        0.6,
+        0.5,
+        0.2
+      ],
+      [
+        0.6,
+        0.0,
+        0.5
+      ],
+      [
+        0.6,
+        -0.1,
+        0.0
+      ],
+      [
+        0.75,
+        0.5,
+        0.5
+      ],
+      [
+        0.75,
+        0.0,
+        0.0
+      ],
+      [
+        0.75,
+        -0.1,
+        0.2
+      ]
+    ],
+    "learning_rate": 0.001,
+    "l2_coefficient": 0.001,
+    "explicit_negative_proportion": 0.0,
+    "embedding_dim": 64,
+    "n_layers": 2,
+    "batch_size": 8192,
+    "epochs": 100,
+    "patience": 100,
+    "regularization_on": "initial"
+  },
+  "ledger": "runs/tuning_lightgcnpp/ledger.json",
+  "provenance": {
+    "git_commit": "c27b22b1d649b8899f4f444d319ab4e8b55523fc",
+    "manifest_sha256": "b124044c533dd528894d87d5f45114263cd15c71c007560fb513e4c1c05eddd4",
+    "data_sha256": {
+      "train.csv": "3799531d49738a63210462f09cff9cf5fb17de78f137782781118a55a82dced1",
+      "validation.csv": "b22146e04a2f107ae7d85ab14a4b03ae44f82d8c6871f317d87527e0888ebba1",
+      "test.csv": "97c6d50120b41696b9c66b9decea731c8cf6a899fbd1bf4fe728d7ee98f6fd38",
+      "catalog.csv": "76e8002438391008005b6830fffbac97ebe234b302e307ee4a2997f974f23c70"
+    }
+  },
+  "aggregates": [
+    {
+      "alpha": 0.5,
+      "beta": 0.5,
+      "gamma": 0.0,
+      "mean_validation_ndcg@20": 0.14723247792916866,
+      "std_validation_ndcg@20": 0.0003340257962749738,
+      "seeds": [
+        1001,
+        1002
+      ]
+    },
+    {
+      "alpha": 0.5,
+      "beta": 0.0,
+      "gamma": 0.2,
+      "mean_validation_ndcg@20": 0.18152528587486058,
+      "std_validation_ndcg@20": 0.0033970278356181684,
+      "seeds": [
+        1001,
+        1002
+      ]
+    },
+    {
+      "alpha": 0.5,
+      "beta": -0.1,
+      "gamma": 0.5,
+      "mean_validation_ndcg@20": 0.17812131219293867,
+      "std_validation_ndcg@20": 0.0029967460573527816,
+      "seeds": [
+        1001,
+        1002
+      ]
+    },
+    {
+      "alpha": 0.6,
+      "beta": 0.5,
+      "gamma": 0.2,
+      "mean_validation_ndcg@20": 0.15796599196952407,
+      "std_validation_ndcg@20": 0.0009178228848594878,
+      "seeds": [
+        1001,
+        1002
+      ]
+    },
+    {
+      "alpha": 0.6,
+      "beta": 0.0,
+      "gamma": 0.5,
+      "mean_validation_ndcg@20": 0.18255262005140485,
+      "std_validation_ndcg@20": 0.00046507989941374804,
+      "seeds": [
+        1001,
+        1002
+      ]
+    },
+    {
+      "alpha": 0.6,
+      "beta": -0.1,
+      "gamma": 0.0,
+      "mean_validation_ndcg@20": 0.17567055152740807,
+      "std_validation_ndcg@20": 0.0038467207377624294,
+      "seeds": [
+        1001,
+        1002
+      ]
+    },
+    {
+      "alpha": 0.75,
+      "beta": 0.5,
+      "gamma": 0.5,
+      "mean_validation_ndcg@20": 0.17848817914038295,
+      "std_validation_ndcg@20": 0.0005412483074513673,
+      "seeds": [
+        1001,
+        1002
+      ]
+    },
+    {
+      "alpha": 0.75,
+      "beta": 0.0,
+      "gamma": 0.0,
+      "mean_validation_ndcg@20": 0.17818622137042925,
+      "std_validation_ndcg@20": 0.00012523363231961947,
+      "seeds": [
+        1001,
+        1002
+      ]
+    },
+    {
+      "alpha": 0.75,
+      "beta": -0.1,
+      "gamma": 0.2,
+      "mean_validation_ndcg@20": 0.18025519935618226,
+      "std_validation_ndcg@20": 0.00017517072878678007,
+      "seeds": [
+        1001,
+        1002
+      ]
+    }
+  ],
+  "incomplete_candidates": [],
+  "selected": {
+    "alpha": 0.6,
+    "beta": 0.0,
+    "gamma": 0.5,
+    "learning_rate": 0.001,
+    "regularization": 0.001,
+    "mean_validation_ndcg@20": 0.18255262005140485,
+    "std_validation_ndcg@20": 0.00046507989941374804,
+    "final_train_commands": [
+      "uv run python -m scripts.train --model lightgcnpp_bpr --explicit-negative-proportion 0.0 --seed 42 --learning-rate 0.001 --regularization 0.001 --embedding-dim 64 --n-layers 2 --batch-size 8192 --epochs 100 --patience 100 --regularization-on initial --alpha 0.6 --beta 0 --gamma 0.5 --output-dir runs/issue10/lightgcnpp_bpr_p0/seed_42",
+      "uv run python -m scripts.train --model lightgcnpp_bpr --explicit-negative-proportion 0.0 --seed 43 --learning-rate 0.001 --regularization 0.001 --embedding-dim 64 --n-layers 2 --batch-size 8192 --epochs 100 --patience 100 --regularization-on initial --alpha 0.6 --beta 0 --gamma 0.5 --output-dir runs/issue10/lightgcnpp_bpr_p0/seed_43",
+      "uv run python -m scripts.train --model lightgcnpp_bpr --explicit-negative-proportion 0.0 --seed 44 --learning-rate 0.001 --regularization 0.001 --embedding-dim 64 --n-layers 2 --batch-size 8192 --epochs 100 --patience 100 --regularization-on initial --alpha 0.6 --beta 0 --gamma 0.5 --output-dir runs/issue10/lightgcnpp_bpr_p0/seed_44"
+    ],
+    "final_evaluate_commands": [
+      "uv run python -m scripts.evaluate_checkpoint --run-dir runs/issue10/lightgcnpp_bpr_p0/seed_42",
+      "uv run python -m scripts.evaluate_checkpoint --run-dir runs/issue10/lightgcnpp_bpr_p0/seed_43",
+      "uv run python -m scripts.evaluate_checkpoint --run-dir runs/issue10/lightgcnpp_bpr_p0/seed_44"
+    ]
+  },
+  "failed_trials": []
+}
