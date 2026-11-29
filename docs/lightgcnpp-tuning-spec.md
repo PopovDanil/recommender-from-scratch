@@ -39,9 +39,15 @@ metrics.
 
 Alpha, beta and gamma are searched with a balanced nine-point fractional
 factorial: each level appears three times, and every pair of levels is crossed
-exactly once. The paper defaults `alpha=0.6`, `beta=-0.1`, `gamma=0.2` are one of
-the points; `alpha=0.5`, `beta=0.5`, `gamma=0.0` is the closest point to vanilla
-LightGCN.
+exactly once. The nine points actually run are listed below; they match
+`src/tuning.py`, the selection JSON and the published trial table. The paper
+defaults `alpha=0.6`, `beta=-0.1`, `gamma=0.2` are **not** a point in this grid:
+the `alpha=0.6`, `beta=-0.1` point uses `gamma=0.0`. Each default value occurs
+individually, but their joint combination was not evaluated in this search.
+
+The point `alpha=0.5`, `beta=0.5`, `gamma=0.0` uses LightGCN's symmetric degree
+normalization, but is not vanilla LightGCN: it still unit-normalizes embeddings
+before propagation and excludes the input layer from pooling.
 
 | Alpha | Beta | Gamma |
 | ---: | ---: | ---: |
