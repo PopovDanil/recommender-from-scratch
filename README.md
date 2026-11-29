@@ -29,6 +29,7 @@ constants; do not edit generated files by hand.
 ## Training and analysis
 
 See [the experiment workflow](docs/experiment-workflow.md) for collision-safe
-validation runs, explicit final evaluation, ranking export and popularity analysis.
-The old numbers in `docs/results.md` and `docs/analysis.json` describe legacy runs
-and must not be interpreted as corrected initial-L2 LightGCN results.
+validation runs, explicit final evaluation, fair validation tuning, ranking export
+and popularity analysis. The controlled comparison is in `docs/results.md`; the
+separate equal-tuning-budget comparison is in `docs/tuning-results.md`, with its
+predeclared search space in `docs/tuning-spec.md`.

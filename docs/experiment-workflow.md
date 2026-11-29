@@ -98,6 +98,44 @@ The Wilcoxon test uses the existing two-sided normal approximation with tied-ran
 variance correction and zero differences removed; Holm adjusts the four
 prespecified primary comparisons. Gains over Most Popular are absolute differences.
 
+## Fair validation tuning
+
+The controlled comparison above holds hyperparameters fixed across models. The
+fair-tuning question is separate: give MF and corrected LightGCN the same
+validation-only search budget and let each select its own point. The search space,
+seeds, budget and tie-break rule are predeclared in `docs/tuning-spec.md`; the
+constants live in `src/tuning.py`.
+
+Tuning runs never call the test evaluator. Run the grid, then write the selection
+and report:
+
+```bash
+uv run python -m scripts.tune --jobs 4
+uv run python -m scripts.analyze_tuning
+```
+
+`scripts.tune` writes a ledger with every attempted candidate, including failed or
+partial runs. `scripts.analyze_tuning` selects on mean validation NDCG@20 across
+seeds 1001 and 1002 and writes `docs/tuning-selection.json` and
+`docs/tuning-results.md`. The selection file contains the exact commands for the
+final seeds.
+
+After the selection is locked, retrain only the selected configurations for seeds
+42, 43 and 44, then evaluate test once:
+
+```bash
+jq -r '.selected[].final_train_commands[]' docs/tuning-selection.json | while read -r command; do
+  eval "$command"
+done
+jq -r '.selected[].final_evaluate_commands[]' docs/tuning-selection.json | while read -r command; do
+  eval "$command"
+done
+uv run python -m scripts.analyze_tuning
+```
+
+The second `analyze_tuning` run adds the fair-tuning test comparison. Report it
+separately from the controlled comparison; do not pool the two.
+
 ## Ranking export and popularity
 
 ```bash
