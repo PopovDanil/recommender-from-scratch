@@ -98,4 +98,6 @@ The controlled comparison fixes learning rate and L2 at `1e-3` and `1e-5` for
 both models and asks whether graph propagation helps under identical settings.
 The fair-tuning comparison lets each model choose its own point from the same
 predeclared grid and asks what each model reaches under an equal search budget.
-The two results are reported separately and are not pooled.
+The two results are reported separately and are not pooled. The exploratory
+LightGCN++ matched-budget search is specified separately in
+[lightgcnpp-tuning-spec.md](lightgcnpp-tuning-spec.md).

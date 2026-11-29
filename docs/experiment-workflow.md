@@ -136,6 +136,32 @@ uv run python -m scripts.analyze_tuning
 The second `analyze_tuning` run adds the fair-tuning test comparison. Report it
 separately from the controlled comparison; do not pool the two.
 
+## Exploratory LightGCN++ tuning
+
+The LightGCN++ search keeps the corrected LightGCN selection (learning rate `1e-3`,
+L2 `1e-3`) and searches nine alpha/beta/gamma points on tuning seeds 1001 and 1002.
+The ordinary LightGCN arm reuses its 18 fair-tuning validation runs, so both models
+receive the same trial count and epoch/update budget. The predeclared search space,
+selection rule and regularization target are in
+`docs/lightgcnpp-tuning-spec.md`.
+
+```bash
+uv run python -m scripts.tune --grid lightgcnpp --jobs 3 --device cuda
+uv run python -m scripts.analyze_lightgcnpp_tuning
+```
+
+After the selection is locked in `docs/lightgcnpp-tuning-selection.json`, retrain
+the selected LightGCN++ and corrected LightGCN configurations for seeds 42, 43 and
+44 under `runs/issue10/`, then evaluate each checkpoint exactly once:
+
+```bash
+uv run python -m scripts.analyze_lightgcnpp_tuning
+```
+
+The second analyzer run adds the exploratory test comparison. Do not tune again
+after seeing test results, and do not pool this comparison with the controlled or
+fair-tuning families.
+
 ## Ranking export and popularity
 
 ```bash

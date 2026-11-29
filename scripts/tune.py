@@ -1,8 +1,10 @@
-"""Run the predeclared validation-only tuning grid for MF and LightGCN.
+"""Run a predeclared validation-only tuning grid.
 
-Each trial trains one candidate on one tuning seed and writes validation metrics
-only. Test evaluation is never invoked here, and the ledger records completed,
-failed and partial trials so unsuccessful attempts are not hidden.
+``--grid fair`` runs the equal-budget MF/LightGCN learning-rate/L2 search;
+``--grid lightgcnpp`` runs the alpha/beta/gamma search for LightGCN++. Each trial
+trains one candidate on one tuning seed and writes validation metrics only. Test
+evaluation is never invoked here, and the ledger records completed, failed and
+partial trials so unsuccessful attempts are not hidden.
 """
 
 import argparse
@@ -18,6 +20,13 @@ from src.training.artifacts import write_json
 from src.tuning import (
     L2_COEFFICIENTS,
     LEARNING_RATES,
+    LIGHTGCNPP_ALPHA_VALUES,
+    LIGHTGCNPP_BETA_VALUES,
+    LIGHTGCNPP_FIXED_L2,
+    LIGHTGCNPP_FIXED_LEARNING_RATE,
+    LIGHTGCNPP_GAMMA_VALUES,
+    LIGHTGCNPP_POINTS,
+    LIGHTGCNPP_TUNING_MODEL,
     TUNING_BATCH_SIZE,
     TUNING_EMBEDDING_DIM,
     TUNING_EPOCHS,
@@ -28,6 +37,7 @@ from src.tuning import (
     TUNING_REGULARIZATION_ON,
     TUNING_SEEDS,
     TuningCandidate,
+    lightgcnpp_trials,
     tuning_trials,
 )
 
@@ -39,6 +49,10 @@ def _base_record(candidate: TuningCandidate, seed: int, root: Path) -> dict[str,
         "model": candidate.model,
         "learning_rate": candidate.learning_rate,
         "regularization": candidate.regularization,
+        "alpha": candidate.alpha,
+        "beta": candidate.beta,
+        "gamma": candidate.gamma,
+        "label": candidate.label,
         "seed": seed,
         "output_dir": str(candidate.output_dir(root, seed)),
     }
@@ -120,16 +134,11 @@ def _run_trial(
     return record
 
 
-def _sort_key(record: dict[str, Any]) -> tuple[str, float, float, int]:
-    return (
-        str(record["model"]),
-        float(record["learning_rate"]),
-        float(record["regularization"]),
-        int(record["seed"]),
-    )
+def _sort_key(record: dict[str, Any]) -> tuple[str, int]:
+    return (str(record["label"]), int(record["seed"]))
 
 
-def _spec() -> dict[str, Any]:
+def _fair_spec() -> dict[str, Any]:
     return {
         "models": list(TUNING_MODELS),
         "tuning_seeds": list(TUNING_SEEDS),
@@ -145,11 +154,36 @@ def _spec() -> dict[str, Any]:
     }
 
 
+def _lightgcnpp_spec() -> dict[str, Any]:
+    return {
+        "model": LIGHTGCNPP_TUNING_MODEL,
+        "tuning_seeds": list(TUNING_SEEDS),
+        "alpha_values": list(LIGHTGCNPP_ALPHA_VALUES),
+        "beta_values": list(LIGHTGCNPP_BETA_VALUES),
+        "gamma_values": list(LIGHTGCNPP_GAMMA_VALUES),
+        "points": [list(point) for point in LIGHTGCNPP_POINTS],
+        "learning_rate": LIGHTGCNPP_FIXED_LEARNING_RATE,
+        "l2_coefficient": LIGHTGCNPP_FIXED_L2,
+        "explicit_negative_proportion": TUNING_EXPLICIT_NEGATIVE_PROPORTION,
+        "embedding_dim": TUNING_EMBEDDING_DIM,
+        "n_layers": TUNING_LAYERS,
+        "batch_size": TUNING_BATCH_SIZE,
+        "epochs": TUNING_EPOCHS,
+        "patience": TUNING_PATIENCE,
+        "regularization_on": TUNING_REGULARIZATION_ON,
+    }
+
+
+def _spec(grid: str) -> dict[str, Any]:
+    return _lightgcnpp_spec() if grid == "lightgcnpp" else _fair_spec()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-root", type=Path, default=ROOT / "runs" / "tuning")
-    parser.add_argument("--ledger", type=Path, default=ROOT / "runs" / "tuning" / "ledger.json")
-    parser.add_argument("--log-dir", type=Path, default=ROOT / "runs" / "tuning" / "logs")
+    parser.add_argument("--grid", choices=("fair", "lightgcnpp"), default="fair")
+    parser.add_argument("--output-root", type=Path, default=None)
+    parser.add_argument("--ledger", type=Path, default=None)
+    parser.add_argument("--log-dir", type=Path, default=None)
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     parser.add_argument("--dry-run", action="store_true")
@@ -158,7 +192,12 @@ def main() -> None:
     if args.jobs <= 0:
         raise ValueError("jobs must be positive")
 
-    trials = tuning_trials()
+    default_root = ROOT / "runs" / ("tuning_lightgcnpp" if args.grid == "lightgcnpp" else "tuning")
+    args.output_root = args.output_root or default_root
+    args.ledger = args.ledger or default_root / "ledger.json"
+    args.log_dir = args.log_dir or default_root / "logs"
+
+    trials = lightgcnpp_trials() if args.grid == "lightgcnpp" else tuning_trials()
     if args.dry_run:
         for candidate, seed in trials:
             command = " ".join(
@@ -174,7 +213,7 @@ def main() -> None:
             print(f"{command} --device {args.device}")
         return
 
-    records: dict[tuple[str, float, float, int], dict[str, Any]] = {}
+    records: dict[tuple[str, int], dict[str, Any]] = {}
     with ThreadPoolExecutor(max_workers=args.jobs) as executor:
         futures = {
             executor.submit(
@@ -191,7 +230,10 @@ def main() -> None:
             candidate, seed = futures[future]
             record = future.result()
             records[_sort_key(record)] = record
-            payload = {"spec": _spec(), "trials": sorted(records.values(), key=_sort_key)}
+            payload = {
+                "spec": _spec(args.grid),
+                "trials": sorted(records.values(), key=_sort_key),
+            }
             write_json(args.ledger, payload)
             status = record["status"]
             score = record.get("validation", {}).get("ndcg@20")
