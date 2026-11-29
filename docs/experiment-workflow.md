@@ -174,7 +174,7 @@ for run in runs/corrected/*/seed_*; do
     --output "runs/corrected/exports/${name}.jsonl"
 done
 uv run python -m scripts.analyze_popularity runs/corrected/exports/*.jsonl \
-  --output runs/corrected/popularity-analysis.json
+  --output docs/popularity-analysis.json --table-output docs/popularity-results.md
 ```
 
 Each JSONL record contains one eligible user's top 20 plus full ranks of their

@@ -7,9 +7,20 @@ same seeds. Only validation NDCG@20 is used for selection; test metrics are neve
 written by the tuning runner.
 """
 
+import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Final
+from typing import Any, Final, cast
+
+import yaml
+
+from src.data.processed import load_processed_splits
+from src.data.splitting import DEFAULT_BOUNDARIES, VALIDATION
+from src.evaluation.metrics import DEFAULT_METRICS, EvaluationSplit, evaluate_per_user
+from src.evaluation.paired import exact_users
+from src.models.popularity import Popularity
+from src.training.artifacts import data_fingerprint, sha256
 
 TUNING_SEEDS: Final = (1001, 1002)
 LEARNING_RATES: Final = (1e-3, 5e-4, 1e-4)
@@ -44,6 +55,186 @@ LIGHTGCNPP_POINTS: Final = (
     (0.75, 0.0, 0.0),
     (0.75, -0.1, 0.2),
 )
+
+
+@dataclass(frozen=True)
+class TuningData:
+    fingerprints: dict[str, str]
+    manifest_sha256: str
+    n_positives: int
+    validation_users: frozenset[int]
+
+
+def tuning_data(data_dir: Path, manifest: Path) -> TuningData:
+    """Verify the split files against the frozen manifest before accepting runs."""
+    specification = yaml.safe_load(manifest.read_text(encoding="utf-8"))
+    fingerprints = data_fingerprint(data_dir)
+    artifacts = specification["artifacts"]
+    expected = {f"{name}.csv": value["sha256"] for name, value in artifacts["splits"].items()}
+    expected["catalog.csv"] = artifacts["catalog"]["sha256"]
+    if fingerprints != expected:
+        raise ValueError(f"{data_dir}: processed data differs from {manifest}")
+    splits = load_processed_splits(data_dir)
+    validation_users = evaluate_per_user(
+        EvaluationSplit(splits.train, splits.validation, splits.test, splits.catalog_ids),
+        Popularity.from_train(splits.train, splits.catalog_ids),
+        period=VALIDATION,
+    )
+    return TuningData(
+        fingerprints,
+        sha256(manifest),
+        specification["periods"]["train"]["n_positive"],
+        frozenset(validation_users),
+    )
+
+
+def _require(actual: object, expected: object, context: Path, field: str) -> None:
+    if actual != expected:
+        raise ValueError(f"{context}: {field}={actual!r}, expected {expected!r}")
+
+
+def validate_run(
+    run_dir: Path,
+    candidate: "TuningCandidate",
+    seed: int,
+    data: TuningData,
+    *,
+    test_users: set[int] | None = None,
+    proportion: float = TUNING_EXPLICIT_NEGATIVE_PROPORTION,
+    patience: int = TUNING_PATIENCE,
+) -> dict[str, Any]:
+    """Check config, data, checkpoint and actual epoch budget before reusing a run.
+
+    With ``test_users``, require that exact test cohort and consistent macro metrics.
+    Controlled runs may stop early under their explicitly supplied patience.
+    """
+    path = run_dir / "metrics.json"
+    run = cast(dict[str, Any], json.loads(path.read_text(encoding="utf-8")))
+    expected_cli: dict[str, object] = {
+        "model": candidate.model,
+        "seed": seed,
+        "explicit_negative_proportion": proportion,
+        "epochs": TUNING_EPOCHS,
+        "batch_size": TUNING_BATCH_SIZE,
+        "embedding_dim": TUNING_EMBEDDING_DIM,
+        "n_layers": TUNING_LAYERS,
+        "learning_rate": candidate.learning_rate,
+        "regularization": candidate.regularization,
+        "regularization_on": TUNING_REGULARIZATION_ON,
+        "eval_every": 1,
+        "patience": patience,
+    }
+    if candidate.model == LIGHTGCNPP_TUNING_MODEL:
+        expected_cli.update(alpha=candidate.alpha, beta=candidate.beta, gamma=candidate.gamma)
+    for key, expected in expected_cli.items():
+        _require(run.get("cli", {}).get(key), expected, path, f"cli.{key}")
+    for key in ("model", "seed", "regularization_on"):
+        _require(run.get(key), expected_cli[key], path, key)
+    _require(run.get("target_explicit_negative_proportion"), proportion, path, "proportion")
+    _require(
+        run.get("experiment"), f"{candidate.model}_p{round(proportion * 100)}", path, "experiment"
+    )
+    for key in ("epochs", "batch_size", "embedding_dim", "learning_rate", "regularization"):
+        _require(
+            run.get("training_config", {}).get(key),
+            expected_cli[key],
+            path,
+            f"training_config.{key}",
+        )
+    expected_model = {
+        "embedding_dim": TUNING_EMBEDDING_DIM,
+        "n_layers": TUNING_LAYERS if candidate.model.startswith("lightgcn") else None,
+        "alpha": candidate.alpha,
+        "beta": candidate.beta,
+        "gamma": candidate.gamma,
+    }
+    _require(run.get("model_config"), expected_model, path, "model_config")
+    _require(run.get("data_sha256"), data.fingerprints, path, "data_sha256")
+    _require(run.get("manifest_sha256"), data.manifest_sha256, path, "manifest_sha256")
+    _require(run.get("checkpoint_sha256"), sha256(run_dir / "best.pt"), path, "checkpoint_sha256")
+    _require(
+        run.get("split_boundaries"),
+        {
+            "validation_start": DEFAULT_BOUNDARIES.validation_start.isoformat(),
+            "test_start": DEFAULT_BOUNDARIES.test_start.isoformat(),
+        },
+        path,
+        "split_boundaries",
+    )
+    epochs = run.get("epochs", [])
+    count = len(epochs)
+    if not 1 <= count <= TUNING_EPOCHS:
+        raise ValueError(f"{path}: invalid completed epoch count {count}")
+    if patience == TUNING_PATIENCE:
+        _require(count, TUNING_EPOCHS, path, "completed epochs")
+    _require([row.get("epoch") for row in epochs], list(range(1, count + 1)), path, "epoch history")
+    updates = math.ceil(data.n_positives / TUNING_BATCH_SIZE)
+    for row in epochs:
+        _require(row.get("n_updates"), updates, path, f"epoch {row['epoch']} n_updates")
+    history = run.get("validation_history", [])
+    _require(
+        [row.get("epoch") for row in history], list(range(1, count + 1)), path, "validation history"
+    )
+    scores = [float(row["ndcg@20"]) for row in history]
+    if not all(math.isfinite(value) and 0 <= value <= 1 for value in scores):
+        raise ValueError(f"{path}: invalid validation history scores")
+    best_epoch = scores.index(max(scores)) + 1
+    _require(run.get("best_epoch"), best_epoch, path, "best_epoch")
+    _require(run.get("validation_ndcg@20_at_selection"), max(scores), path, "selection NDCG@20")
+    if count < TUNING_EPOCHS:
+        _require(count - best_epoch, patience, path, "early stopping stale epochs")
+    if test_users is None and any(key.startswith("test") for key in run):
+        raise ValueError(f"{path}: tuning artifact contains test metrics")
+    periods = ("validation", "test") if test_users is not None else ("validation",)
+    for period in periods:
+        per_user = run.get(f"{period}_per_user", {})
+        if not per_user:
+            raise ValueError(f"{path}: missing {period}_per_user")
+        expected_users = test_users if period == "test" else set(data.validation_users)
+        _require(
+            len(per_user), len({int(user) for user in per_user}), path, f"unique {period} user IDs"
+        )
+        exact_users(
+            expected_users or set(), {int(user) for user in per_user}, context=f"{path}: {period}"
+        )
+        for metric in DEFAULT_METRICS:
+            values = [float(row[metric.name]) for row in per_user.values()]
+            if not all(math.isfinite(value) and 0 <= value <= 1 for value in values):
+                raise ValueError(f"{path}: invalid {period} {metric.name}")
+            reported = float(run.get(period, {}).get(metric.name, float("nan")))
+            if not math.isclose(reported, sum(values) / len(values), rel_tol=1e-10, abs_tol=1e-12):
+                raise ValueError(f"{path}: {period}.{metric.name} differs from per-user mean")
+    if not math.isclose(run["validation"]["ndcg@20"], max(scores), rel_tol=1e-7, abs_tol=1e-9):
+        raise ValueError(f"{path}: validation NDCG@20 differs from selected checkpoint")
+    return run
+
+
+def validate_ledger(trials: list[dict[str, Any]], data: TuningData) -> None:
+    """Require the complete predeclared grid and agreement with every run artifact."""
+    expected = {(c.model, c.learning_rate, c.regularization, seed) for c, seed in tuning_trials()}
+    seen = set()
+    for trial in trials:
+        key = (trial["model"], trial["learning_rate"], trial["regularization"], trial["seed"])
+        path = Path(trial["output_dir"])
+        if key not in expected or key in seen:
+            raise ValueError(f"{path}: unexpected or duplicate tuning combination {key}")
+        seen.add(key)
+        _require(trial.get("status"), "completed", path, "ledger.status")
+        run = validate_run(path, TuningCandidate(*key[:3]), key[3], data)
+        for field in (
+            "validation",
+            "best_epoch",
+            "git_commit",
+            "manifest_sha256",
+            "data_sha256",
+            "checkpoint_sha256",
+        ):
+            _require(trial.get(field), run.get(field), path, f"ledger.{field}")
+    missing = expected - seen
+    if missing:
+        raise ValueError(
+            f"incomplete tuning grid: {len(seen)}/36; missing combinations: {sorted(missing)}"
+        )
 
 
 @dataclass(frozen=True)

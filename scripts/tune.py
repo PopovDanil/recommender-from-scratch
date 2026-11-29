@@ -37,8 +37,11 @@ from src.tuning import (
     TUNING_REGULARIZATION_ON,
     TUNING_SEEDS,
     TuningCandidate,
+    TuningData,
     lightgcnpp_trials,
+    tuning_data,
     tuning_trials,
+    validate_run,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,12 +67,13 @@ def _load_completed(
     root: Path,
     *,
     reused: bool,
+    data: TuningData,
+    run_dir: Path | None = None,
 ) -> dict[str, Any]:
-    run_dir = candidate.output_dir(root, seed)
-    metrics = json.loads((run_dir / "metrics.json").read_text(encoding="utf-8"))
-    if "test" in metrics or "test_per_user" in metrics:
-        raise ValueError(f"tuning run contains test metrics: {run_dir}")
+    run_dir = run_dir or candidate.output_dir(root, seed)
+    metrics = validate_run(run_dir, candidate, seed, data)
     record = _base_record(candidate, seed, root)
+    record["output_dir"] = str(run_dir)
     record.update(
         {
             "status": "completed",
@@ -92,22 +96,40 @@ def _run_trial(
     root: Path,
     log_dir: Path,
     device: str,
+    data: TuningData,
 ) -> dict[str, Any]:
     run_dir = candidate.output_dir(root, seed)
-    if (run_dir / "metrics.json").is_file():
-        return _load_completed(candidate, seed, root, reused=True)
-    if run_dir.exists():
-        record = _base_record(candidate, seed, root)
-        record["status"] = "partial"
-        return record
+    previous_attempts: list[dict[str, str]] = []
+    attempt = 0
+    while run_dir.exists():
+        if not (run_dir / "metrics.json").is_file():
+            record = _base_record(candidate, seed, root)
+            record.update(
+                status="partial",
+                output_dir=str(run_dir),
+                previous_attempts=previous_attempts,
+                error="No completed metrics; inspect the existing run before retrying",
+            )
+            return record
+        try:
+            record = _load_completed(candidate, seed, root, reused=True, data=data, run_dir=run_dir)
+        except (ValueError, KeyError, OSError) as exc:
+            previous_attempts.append({"output_dir": str(run_dir), "error": str(exc)})
+        else:
+            record["previous_attempts"] = previous_attempts
+            return record
+        attempt += 1
+        run_dir = candidate.output_dir(root, seed).with_name(f"seed_{seed}_retry_{attempt}")
 
     log_dir.mkdir(parents=True, exist_ok=True)
-    log_path = log_dir / f"{candidate.label}_seed_{seed}.log"
+    log_path = log_dir / f"{candidate.label}_{run_dir.name}.log"
     command = [
         sys.executable,
         "-m",
         "scripts.train",
         *candidate.train_args(root, seed),
+        "--output-dir",
+        str(run_dir),
         "--device",
         device,
     ]
@@ -118,6 +140,7 @@ def _run_trial(
 
     if completed.returncode != 0:
         record = _base_record(candidate, seed, root)
+        record["output_dir"] = str(run_dir)
         record.update(
             {
                 "status": "failed",
@@ -128,14 +151,27 @@ def _run_trial(
         )
         return record
 
-    record = _load_completed(candidate, seed, root, reused=False)
+    try:
+        record = _load_completed(candidate, seed, root, reused=False, data=data, run_dir=run_dir)
+    except (ValueError, KeyError, OSError) as exc:
+        record = _base_record(candidate, seed, root)
+        record.update(status="invalid", output_dir=str(run_dir), error=str(exc))
+    record["previous_attempts"] = previous_attempts
     record["duration_seconds"] = duration
     record["log"] = str(log_path)
     return record
 
 
 def _sort_key(record: dict[str, Any]) -> tuple[str, int]:
-    return (str(record["label"]), int(record["seed"]))
+    candidate = TuningCandidate(
+        record["model"],
+        record["learning_rate"],
+        record["regularization"],
+        record.get("alpha"),
+        record.get("beta"),
+        record.get("gamma"),
+    )
+    return (candidate.label, int(record["seed"]))
 
 
 def _fair_spec() -> dict[str, Any]:
@@ -174,7 +210,7 @@ def _lightgcnpp_spec() -> dict[str, Any]:
     }
 
 
-def _spec(grid: str) -> dict[str, Any]:
+def _spec(grid: str = "fair") -> dict[str, Any]:
     return _lightgcnpp_spec() if grid == "lightgcnpp" else _fair_spec()
 
 
@@ -213,7 +249,12 @@ def main() -> None:
             print(f"{command} --device {args.device}")
         return
 
+    data = tuning_data(ROOT / "data/processed/ml-1m", ROOT / "data/manifest.yaml")
+    args.ledger.parent.mkdir(parents=True, exist_ok=True)
     records: dict[tuple[str, int], dict[str, Any]] = {}
+    if args.ledger.is_file():
+        previous = json.loads(args.ledger.read_text(encoding="utf-8"))
+        records = {_sort_key(record): record for record in previous["trials"]}
     with ThreadPoolExecutor(max_workers=args.jobs) as executor:
         futures = {
             executor.submit(
@@ -223,6 +264,7 @@ def main() -> None:
                 root=args.output_root,
                 log_dir=args.log_dir,
                 device=args.device,
+                data=data,
             ): (candidate, seed)
             for candidate, seed in trials
         }
@@ -243,7 +285,7 @@ def main() -> None:
                 flush=True,
             )
 
-    failures = [record for record in records.values() if record["status"] in {"failed", "partial"}]
+    failures = [record for record in records.values() if record["status"] != "completed"]
     if failures:
         print(f"{len(failures)} trial(s) failed or were partial; see {args.ledger}")
         raise SystemExit(1)

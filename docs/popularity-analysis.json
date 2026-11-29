@@ -1,0 +1,1121 @@
+{
+  "bins": [
+    "1-9",
+    "10-99",
+    "100-999",
+    "1000+"
+  ],
+  "runs": [
+    {
+      "source": "runs/corrected/exports/popularity.jsonl",
+      "configuration": "popularity",
+      "seed": null,
+      "regularization_on": "not_applicable",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.10692108667529109,
+          "recall@20": 0.009316646227352343
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.8930789133247089,
+          "recall@20": 0.7059420408276457
+        }
+      }
+    },
+    {
+      "source": "runs/imported-issue6/exports/mf_bpr_p0_seed_42.jsonl",
+      "configuration": "mf_bpr_p0",
+      "seed": 42,
+      "regularization_on": "initial",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.003428201811125485,
+          "recall@20": 0.0009254286509925608
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.5307244501940491,
+          "recall@20": 0.0695644888803666
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.4658473479948254,
+          "recall@20": 0.4821879112111661
+        }
+      }
+    },
+    {
+      "source": "runs/imported-issue6/exports/mf_bpr_p0_seed_43.jsonl",
+      "configuration": "mf_bpr_p0",
+      "seed": 43,
+      "regularization_on": "initial",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.0018111254851228976,
+          "recall@20": 0.0
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.46862871927554983,
+          "recall@20": 0.05946403632657455
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.5295601552393273,
+          "recall@20": 0.5269663911465359
+        }
+      }
+    },
+    {
+      "source": "runs/imported-issue6/exports/mf_bpr_p0_seed_44.jsonl",
+      "configuration": "mf_bpr_p0",
+      "seed": 44,
+      "regularization_on": "initial",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.004139715394566624,
+          "recall@20": 0.0007147083979790747
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.5316300129366106,
+          "recall@20": 0.06725829706891016
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.4642302716688228,
+          "recall@20": 0.4791844348871814
+        }
+      }
+    },
+    {
+      "source": "runs/imported-issue6/exports/lightgcn_bpr_p0_seed_42.jsonl",
+      "configuration": "lightgcn_bpr_p0",
+      "seed": 42,
+      "regularization_on": "initial",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.0033635187580853816,
+          "recall@20": 0.0002915274296853244
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.5495472186287192,
+          "recall@20": 0.07476537842316082
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.44708926261319537,
+          "recall@20": 0.4716949089133384
+        }
+      }
+    },
+    {
+      "source": "runs/imported-issue6/exports/lightgcn_bpr_p0_seed_43.jsonl",
+      "configuration": "lightgcn_bpr_p0",
+      "seed": 43,
+      "regularization_on": "initial",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.002846054333764554,
+          "recall@20": 0.0006570245057087162
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.5469598965071152,
+          "recall@20": 0.07544560065106608
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.4501940491591203,
+          "recall@20": 0.4803691497694483
+        }
+      }
+    },
+    {
+      "source": "runs/imported-issue6/exports/lightgcn_bpr_p0_seed_44.jsonl",
+      "configuration": "lightgcn_bpr_p0",
+      "seed": 44,
+      "regularization_on": "initial",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.002846054333764554,
+          "recall@20": 0.0002045043163464216
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.538163001293661,
+          "recall@20": 0.07354724385857413
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.4589909443725744,
+          "recall@20": 0.47943032215286774
+        }
+      }
+    },
+    {
+      "source": "runs/imported-issue6/exports/mf_bpr_p25_seed_42.jsonl",
+      "configuration": "mf_bpr_p25",
+      "seed": 42,
+      "regularization_on": "initial",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.0026520051746442438,
+          "recall@20": 0.0005034908700322234
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.5620310478654592,
+          "recall@20": 0.07035072276224383
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.43531694695989653,
+          "recall@20": 0.4752316239657215
+        }
+      }
+    },
+    {
+      "source": "runs/imported-issue6/exports/mf_bpr_p25_seed_43.jsonl",
+      "configuration": "mf_bpr_p25",
+      "seed": 43,
+      "regularization_on": "initial",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.0023932729624838293,
+          "recall@20": 0.0
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.5245148771021992,
+          "recall@20": 0.07016002877901406
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.47309184993531694,
+          "recall@20": 0.5043133645389128
+        }
+      }
+    },
+    {
+      "source": "runs/imported-issue6/exports/mf_bpr_p25_seed_44.jsonl",
+      "configuration": "mf_bpr_p25",
+      "seed": 44,
+      "regularization_on": "initial",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.0027166882276843467,
+          "recall@20": 0.0002685284640171858
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.5335705045278137,
+          "recall@20": 0.07235713098784964
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.4637128072445019,
+          "recall@20": 0.47815814102045984
+        }
+      }
+    },
+    {
+      "source": "runs/imported-issue6/exports/lightgcn_bpr_p25_seed_42.jsonl",
+      "configuration": "lightgcn_bpr_p25",
+      "seed": 42,
+      "regularization_on": "initial",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.0027166882276843467,
+          "recall@20": 0.0019278966647387698
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.5523285899094437,
+          "recall@20": 0.08204743676306651
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.44495472186287194,
+          "recall@20": 0.49891668534468814
+        }
+      }
+    },
+    {
+      "source": "runs/imported-issue6/exports/lightgcn_bpr_p25_seed_43.jsonl",
+      "configuration": "lightgcn_bpr_p25",
+      "seed": 43,
+      "regularization_on": "initial",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.0018758085381630012,
+          "recall@20": 0.0019278966647387698
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.5304657179818888,
+          "recall@20": 0.07796784469952839
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.46765847347994827,
+          "recall@20": 0.5269886374789896
+        }
+      }
+    },
+    {
+      "source": "runs/imported-issue6/exports/lightgcn_bpr_p25_seed_44.jsonl",
+      "configuration": "lightgcn_bpr_p25",
+      "seed": 44,
+      "regularization_on": "initial",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.0018758085381630012,
+          "recall@20": 0.0018796992481203006
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.5296248382923674,
+          "recall@20": 0.07979382845769147
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.46849935316946956,
+          "recall@20": 0.5079517758564375
+        }
+      }
+    },
+    {
+      "source": "runs/imported-issue6/exports/mf_bpr_p50_seed_42.jsonl",
+      "configuration": "mf_bpr_p50",
+      "seed": 42,
+      "regularization_on": "initial",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.0021345407503234153,
+          "recall@20": 0.0
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.5776843467011643,
+          "recall@20": 0.06862031785462738
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.4201811125485123,
+          "recall@20": 0.4436357047571082
+        }
+      }
+    },
+    {
+      "source": "runs/imported-issue6/exports/mf_bpr_p50_seed_43.jsonl",
+      "configuration": "mf_bpr_p50",
+      "seed": 43,
+      "regularization_on": "initial",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.00407503234152652,
+          "recall@20": 4.819741661846925e-05
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.5757438551099612,
+          "recall@20": 0.06606870758941981
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.4201811125485123,
+          "recall@20": 0.4394967558226649
+        }
+      }
+    },
+    {
+      "source": "runs/imported-issue6/exports/mf_bpr_p50_seed_44.jsonl",
+      "configuration": "mf_bpr_p50",
+      "seed": 44,
+      "regularization_on": "initial",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.002069857697283312,
+          "recall@20": 0.0
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.5458602846054333,
+          "recall@20": 0.06218545223283384
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.4520698576972833,
+          "recall@20": 0.44835411132027025
+        }
+      }
+    },
+    {
+      "source": "runs/imported-issue6/exports/lightgcn_bpr_p50_seed_42.jsonl",
+      "configuration": "lightgcn_bpr_p50",
+      "seed": 42,
+      "regularization_on": "initial",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.002069857697283312,
+          "recall@20": 0.0018796992481203006
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.5551099611901682,
+          "recall@20": 0.08244514156222234
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.4428201811125485,
+          "recall@20": 0.5037008856716183
+        }
+      }
+    },
+    {
+      "source": "runs/imported-issue6/exports/lightgcn_bpr_p50_seed_43.jsonl",
+      "configuration": "lightgcn_bpr_p50",
+      "seed": 43,
+      "regularization_on": "initial",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 6.46830530401035e-05,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.0029107373868046574,
+          "recall@20": 0.000192789666473877
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.5505174644243208,
+          "recall@20": 0.0821160657868112
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.4465071151358344,
+          "recall@20": 0.5056255848034116
+        }
+      }
+    },
+    {
+      "source": "runs/imported-issue6/exports/lightgcn_bpr_p50_seed_44.jsonl",
+      "configuration": "lightgcn_bpr_p50",
+      "seed": 44,
+      "regularization_on": "initial",
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": 0.0,
+          "recall@20": 0.0
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": 0.0026520051746442438,
+          "recall@20": 0.0020242914979757085
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": 0.5635834411384217,
+          "recall@20": 0.08359251804708498
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": 0.43376455368693406,
+          "recall@20": 0.46998283479335057
+        }
+      }
+    }
+  ],
+  "aggregates": {
+    "popularity": {
+      "seeds": [
+        null
+      ],
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": {
+            "mean": 0.0,
+            "std": null
+          },
+          "recall@20": {
+            "mean": 0.0,
+            "std": null
+          }
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": {
+            "mean": 0.0,
+            "std": null
+          },
+          "recall@20": {
+            "mean": 0.0,
+            "std": null
+          }
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": {
+            "mean": 0.10692108667529109,
+            "std": null
+          },
+          "recall@20": {
+            "mean": 0.009316646227352343,
+            "std": null
+          }
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": {
+            "mean": 0.8930789133247089,
+            "std": null
+          },
+          "recall@20": {
+            "mean": 0.7059420408276457,
+            "std": null
+          }
+        }
+      }
+    },
+    "mf_bpr_p0": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "recall@20": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": {
+            "mean": 0.003126347563605002,
+            "std": 0.0011932810782252449
+          },
+          "recall@20": {
+            "mean": 0.0005467123496572118,
+            "std": 0.0004850479885622648
+          }
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": {
+            "mean": 0.5103277274687366,
+            "std": 0.036115238808455456
+          },
+          "recall@20": {
+            "mean": 0.0654289407586171,
+            "std": 0.005292890876483086
+          }
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": {
+            "mean": 0.4865459249676585,
+            "std": 0.037260189725216664
+          },
+          "recall@20": {
+            "mean": 0.49611291241496114,
+            "std": 0.02676206419331263
+          }
+        }
+      }
+    },
+    "mf_bpr_p50": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "recall@20": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": {
+            "mean": 0.002759810263044416,
+            "std": 0.0011394747961814412
+          },
+          "recall@20": {
+            "mean": 1.606580553948975e-05,
+            "std": 2.7826791458917763e-05
+          }
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": {
+            "mean": 0.5664294954721862,
+            "std": 0.017839862770340827
+          },
+          "recall@20": {
+            "mean": 0.06562482589229368,
+            "std": 0.003240315897164625
+          }
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": {
+            "mean": 0.4308106942647693,
+            "std": 0.018410975595762304
+          },
+          "recall@20": {
+            "mean": 0.4438288573000144,
+            "std": 0.004431835684156547
+          }
+        }
+      }
+    },
+    "mf_bpr_p25": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "recall@20": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": {
+            "mean": 0.00258732212160414,
+            "std": 0.00017113527238451435
+          },
+          "recall@20": {
+            "mean": 0.00025733977801646975,
+            "std": 0.00025193184410127336
+          }
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": {
+            "mean": 0.5400388098318241,
+            "std": 0.019576644179070544
+          },
+          "recall@20": {
+            "mean": 0.07095596084303585,
+            "std": 0.0012171891306810736
+          }
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": {
+            "mean": 0.4573738680465718,
+            "std": 0.019669073092469246
+          },
+          "recall@20": {
+            "mean": 0.4859010431750314,
+            "std": 0.01601253599599553
+          }
+        }
+      }
+    },
+    "lightgcn_bpr_p0": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "recall@20": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": {
+            "mean": 0.00301854247520483,
+            "std": 0.00029875822467768454
+          },
+          "recall@20": {
+            "mean": 0.0003843520839134874,
+            "std": 0.00024011651915175527
+          }
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": {
+            "mean": 0.5448900388098318,
+            "std": 0.005967690863995261
+          },
+          "recall@20": {
+            "mean": 0.07458607431093367,
+            "std": 0.0009617962889283028
+          }
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": {
+            "mean": 0.4520914187149634,
+            "std": 0.006173533477593209
+          },
+          "recall@20": {
+            "mean": 0.4771647936118848,
+            "std": 0.004760260316932026
+          }
+        }
+      }
+    },
+    "lightgcn_bpr_p50": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": {
+            "mean": 2.15610176800345e-05,
+            "std": 3.7344778084710595e-05
+          },
+          "recall@20": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": {
+            "mean": 0.002544200086244071,
+            "std": 0.00043068099084601517
+          },
+          "recall@20": {
+            "mean": 0.0013655934708566287,
+            "std": 0.0010182476625853623
+          }
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": {
+            "mean": 0.5564036222509703,
+            "std": 0.006628356212405419
+          },
+          "recall@20": {
+            "mean": 0.08271790846537284,
+            "std": 0.0007750994496241261
+          }
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": {
+            "mean": 0.4410306166451057,
+            "std": 0.006557066707537817
+          },
+          "recall@20": {
+            "mean": 0.4931031017561268,
+            "std": 0.02004585181551319
+          }
+        }
+      }
+    },
+    "lightgcn_bpr_p25": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "bins": {
+        "1-9": {
+          "catalog_items": 773,
+          "eligible_users": 178,
+          "relevant_test_targets": 342,
+          "exposure@20": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "recall@20": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "10-99": {
+          "catalog_items": 1485,
+          "eligible_users": 532,
+          "relevant_test_targets": 3801,
+          "exposure@20": {
+            "mean": 0.0021561017680034496,
+            "std": 0.00048548211510123776
+          },
+          "recall@20": {
+            "mean": 0.00191183085919928,
+            "std": 2.7826791458917705e-05
+          }
+        },
+        "100-999": {
+          "catalog_items": 1168,
+          "eligible_users": 752,
+          "relevant_test_targets": 18012,
+          "exposure@20": {
+            "mean": 0.5374730487278999,
+            "std": 0.012872144246801632
+          },
+          "recall@20": {
+            "mean": 0.07993636997342879,
+            "std": 0.002043527933257174
+          }
+        },
+        "1000+": {
+          "catalog_items": 66,
+          "eligible_users": 550,
+          "relevant_test_targets": 3067,
+          "exposure@20": {
+            "mean": 0.46037084950409657,
+            "std": 0.01335737673538335
+          },
+          "recall@20": {
+            "mean": 0.5112856995600384,
+            "std": 0.014329860767073151
+          }
+        }
+      }
+    }
+  }
+}

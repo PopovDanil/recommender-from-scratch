@@ -233,6 +233,32 @@ LightGCN improves every activity group. All models score low-activity users high
 than high-activity users on this test period, consistent with high-activity users
 having larger, harder target sets.
 
+## Results by item popularity
+
+The [popularity table](popularity-results.md) reports Exposure@20 and Recall@20
+for Most Popular and all six controlled configurations, with mean and sample SD
+over seeds 42, 43 and 44. The [machine-readable results](popularity-analysis.json)
+contain per-seed and configuration aggregates. Groups use positive training
+counts only: 1-9, 10-99, 100-999 and 1000+. Exposure averages over all 773 test
+users; each group's recall averages over users having a positive target in that
+group, so group recalls cannot be added to recover overall recall.
+
+Most Popular assigns 89.3% of top-20 exposure to the 66 movies with at least
+1,000 positive training ratings. The controlled models assign 43.1-48.7% to that
+group and 51.0-56.6% to movies with 100-999 positives. Coverage of less popular
+movies remains limited: movies with fewer than 100 positives receive less than
+0.32% of exposure in every controlled configuration. In the 100-999 group,
+LightGCN Recall@20 exceeds MF at each negative proportion: 0.0746 vs 0.0654 at
+0%, 0.0799 vs 0.0710 at 25%, and 0.0827 vs 0.0656 at 50%. These are descriptive
+subgroup results; no additional significance claim is made.
+
+The imported corrected checkpoints and their data provenance were verified before
+export. All 19 exports use identical users, candidates and test targets, and their
+reconstructed ranking metrics agree with the saved test results. The six
+controlled configuration means reproduce `analysis.json` to floating-point
+precision. The ranking-export and popularity commands are documented in
+[the experiment workflow](experiment-workflow.md#ranking-export-and-popularity).
+
 ## Interpretation and limitations
 
 - LightGCN's gain is consistent with neighborhood smoothing: a user's representation
@@ -252,9 +278,6 @@ having larger, harder target sets.
 - Differences are small in absolute NDCG@20 even when statistically significant
   after Holm correction. Bootstrap intervals condition on the fitted runs; seed
   variability is reported separately in the metric tables.
-- Item-popularity subgroup reporting is not included in this stage. The per-user
-  artifacts in `runs/*/seed_*/metrics.json` contain everything needed for further
-  subgroup or secondary-metric analysis.
 
 ## Reproduction
 

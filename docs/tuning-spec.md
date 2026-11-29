@@ -94,6 +94,23 @@ uv run python -m scripts.analyze_tuning
 
 ## Relationship to the controlled comparison
 
+The selector requires all 36 unique runs before publishing a choice. Each run's
+CLI, fixed settings, data/checkpoint checksums, canonical validation users and
+100 completed epochs must match the protocol and ledger. The best checkpoint
+may precede epoch 100. Invalid completed attempts remain in place; the runner
+uses a new `seed_<seed>_retry_<n>` directory and records the rejected attempts.
+A directory without completed metrics is reported as partial without starting
+a retry, because its training process may still be running. Inspect that attempt
+before choosing a fresh output directory for a retry.
+
+Final test results must match the selected configuration and the exact canonical
+773-user cohort, including all six seeds across the two models. Validation
+failures leave both output files unchanged. A completed test report is also
+preserved when final runs are missing. For a new reproduction while retaining
+published results, supply fresh `--selection-output` and `--report-output` paths.
+Both outputs are staged before publication; if replacing the report fails, the
+previous selection is restored (or the new selection removed if none existed).
+
 The controlled comparison fixes learning rate and L2 at `1e-3` and `1e-5` for
 both models and asks whether graph propagation helps under identical settings.
 The fair-tuning comparison lets each model choose its own point from the same
@@ -101,3 +118,7 @@ predeclared grid and asks what each model reaches under an equal search budget.
 The two results are reported separately and are not pooled. The exploratory
 LightGCN++ matched-budget search is specified separately in
 [lightgcnpp-tuning-spec.md](lightgcnpp-tuning-spec.md).
+
+Controlled runs use patience 10, whereas fair tuning and its final runs use the
+full 100-epoch budget. Their difference cannot be attributed to learning rate/L2
+selection alone.
