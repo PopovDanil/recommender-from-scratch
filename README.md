@@ -33,7 +33,8 @@ constants; do not edit generated files by hand.
 
   ```bash
   uv run python -m scripts.run_all
-  
+  ```
+
   This command:                         
   1. Installs the locked environment (uv sync --frozen)
   2. Downloads and verifies the MovieLens-1M archive checksum
@@ -50,7 +51,7 @@ constants; do not edit generated files by hand.
   With LightGCN++ (exploratory, not included by default):
   uv run python -m scripts.run_all --with-lightgcnpp
 
-  ▎ Note: All test comparisons in this project are preliminary. Models and hyperparameters were selected using validation NDCG@20 only. Test results are reported once per checkpoint and are not used for model selection.
+ Note: All test comparisons in this project are preliminary. Models and hyperparameters were selected using validation NDCG@20 only. Test results are reported once per checkpoint and are not used for model selection.
 
   Results
 
