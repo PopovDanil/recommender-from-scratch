@@ -91,13 +91,17 @@ def _load_run(runs_dir: Path, experiment: str, seed: int) -> dict[str, Any]:
     return run
 
 
-def _legacy_specs(legacy_runs_dir: Path) -> tuple[RunSpec, ...]:
+def _sample_std(values: list[float]) -> float:
+    return float(np.std(values, ddof=1)) if len(values) > 1 else 0.0
+
+
+def _legacy_specs(legacy_runs_dir: Path, seeds: tuple[int, ...]) -> tuple[RunSpec, ...]:
     return tuple(
         RunSpec(
             name=f"lightgcn_bpr_legacy_p{round(proportion * 100)}",
             model="lightgcn_bpr",
             explicit_negative_proportion=proportion,
-            seeds=SEEDS,
+            seeds=seeds,
             regularization_on="propagated",
             runs_root=legacy_runs_dir,
         )
@@ -114,8 +118,8 @@ def _aggregate(runs_dir: Path, experiment: RunSpec) -> dict[str, Any]:
         "seeds": list(experiment.seeds),
         "realized_explicit_negative_proportion": {
             "mean": float(np.mean([run["realized_explicit_negative_proportion"] for run in runs])),
-            "std": float(
-                np.std([run["realized_explicit_negative_proportion"] for run in runs], ddof=1)
+            "std": _sample_std(
+                [float(run["realized_explicit_negative_proportion"]) for run in runs]
             ),
         },
         "best_epoch": {
@@ -128,7 +132,7 @@ def _aggregate(runs_dir: Path, experiment: RunSpec) -> dict[str, Any]:
         summary[period] = {
             metric: {
                 "mean": float(np.mean([run[period][metric] for run in runs])),
-                "std": float(np.std([run[period][metric] for run in runs], ddof=1)),
+                "std": _sample_std([float(run[period][metric]) for run in runs]),
             }
             for metric in METRICS
         }
@@ -265,6 +269,26 @@ def main() -> None:
         type=Path,
         default=ROOT / "docs" / "final-analysis.json",
     )
+    parser.add_argument(
+        "--models",
+        nargs="+",
+        default=None,
+        help="Restrict analysis to these model names (default: every non-exploratory model)",
+    )
+    parser.add_argument(
+        "--proportions",
+        nargs="+",
+        type=float,
+        default=None,
+        help="Restrict analysis to these explicit-negative proportions (default: full grid)",
+    )
+    parser.add_argument(
+        "--seeds",
+        nargs="+",
+        type=int,
+        default=None,
+        help="Restrict analysis to these seeds (default: all prespecified seeds)",
+    )
     parser.add_argument("--include-lightgcnpp", action="store_true")
     parser.add_argument("--include-legacy", action="store_true")
     parser.add_argument(
@@ -275,20 +299,25 @@ def main() -> None:
     parser.add_argument("--table-output", type=Path, default=ROOT / "docs/final-tables.md")
     args = parser.parse_args()
 
+    seeds = tuple(args.seeds) if args.seeds else SEEDS
     experiments = tuple(
         RunSpec(
             name=experiment.name,
             model=experiment.model,
             explicit_negative_proportion=experiment.explicit_negative_proportion,
-            seeds=experiment.seeds,
+            seeds=seeds,
             regularization_on="initial",
             runs_root=args.runs_dir,
         )
         for experiment in experiment_grid()
-        if args.include_lightgcnpp or experiment.model != "lightgcnpp_bpr"
+        if (args.include_lightgcnpp or experiment.model != "lightgcnpp_bpr")
+        and (args.models is None or experiment.model in args.models)
+        and (
+            args.proportions is None or experiment.explicit_negative_proportion in args.proportions
+        )
     )
     if args.include_legacy:
-        experiments += _legacy_specs(args.legacy_runs_dir)
+        experiments += _legacy_specs(args.legacy_runs_dir, seeds)
 
     aggregates = {
         experiment.name: _aggregate(experiment.runs_root, experiment) for experiment in experiments
@@ -311,6 +340,9 @@ def main() -> None:
     comparisons: dict[str, Any] = {}
     raw_p_values: dict[str, float] = {}
     for comparison in PRIMARY_COMPARISONS:
+        if comparison.left not in per_user or comparison.right not in per_user:
+            print(f"skipping {comparison.name}: incomplete run set")
+            continue
         left = per_user[comparison.left]
         right = per_user[comparison.right]
         bootstrap = _paired_bootstrap(left, right)
@@ -330,6 +362,9 @@ def main() -> None:
 
     exploratory: dict[str, Any] = {}
     for comparison in EXPLORATORY_COMPARISONS if args.include_lightgcnpp else ():
+        if comparison.left not in per_user or comparison.right not in per_user:
+            print(f"skipping {comparison.name}: incomplete run set")
+            continue
         left = per_user[comparison.left]
         right = per_user[comparison.right]
         exploratory[comparison.name] = {
@@ -342,6 +377,9 @@ def main() -> None:
 
     legacy: dict[str, Any] = {}
     for comparison in LEGACY_COMPARISONS if args.include_legacy else ():
+        if comparison.left not in per_user or comparison.right not in per_user:
+            print(f"skipping {comparison.name}: incomplete run set")
+            continue
         left = per_user[comparison.left]
         right = per_user[comparison.right]
         legacy[comparison.name] = {

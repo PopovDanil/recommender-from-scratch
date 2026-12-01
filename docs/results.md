@@ -269,11 +269,8 @@ precision. The ranking-export and popularity commands are documented in
 - Explicit dislikes are informative at 25%, but pushing to 50% trades away unrated
   coverage. MF degrades at 50%; LightGCN is more robust but still not significantly
   better than its 0% condition.
-- Unrated still does not mean disliked. A film first rated during test can be
-  sampled as an unrated negative during training. The test mask excludes films
-  the user rated before the test period. A film first rated 4–5 during test
-  remains an eligible target if it is in the training catalog, even if it was
-  previously sampled as an unrated negative.
+- Unrated still does not mean disliked. A film first rated during test can be sampled as an unrated negative during training. The test mask excludes films he user rated before the test period. A film first rated 4–5 during test remains an eligible target if it is in the training catalog, even if it was previously sampled as an unrated negative. The mask is audited in
+    `docs/data-audit.md`.
 - The fixed global split leaves 890 validation and 773 test eligible users out of
   6,040. Results describe this population, not all MovieLens users.
 - Differences are small in absolute NDCG@20 even when statistically significant
@@ -281,6 +278,8 @@ precision. The ranking-export and popularity commands are documented in
   variability is reported separately in the metric tables.
 
 ## Reproduction
+
+**Note:** All test comparisons in this project are preliminary. Models and hyperparameters were selected using validation NDCG@20 only. Test results are reported once per checkpoint and are not used for model selection.
 
 ```bash
 for proportion in 0.0 0.5 0.25; do
