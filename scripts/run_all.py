@@ -238,11 +238,23 @@ def main() -> None:
 
 
     print("\n=== Step 6: Running analysis ===")
+    analysis_models = list(models)
+    if args.with_lightgcnpp:
+        analysis_models.append("lightgcnpp_bpr")
+    if args.smoke:
+        analysis_output = runs_dir / "smoke-analysis.json"
+        table_output = runs_dir / "smoke-tables.md"
+    else:
+        analysis_output = ROOT / "docs" / "analysis.json"
+        table_output = ROOT / "docs" / "final-tables.md"
     analysis_cmd = [
         "-m", "scripts.analyze_results",
         "--runs-dir", str(runs_dir),
-        "--output", str(ROOT / "docs" / "analysis.json"),
-        "--table-output", str(ROOT / "docs" / "final-tables.md"),
+        "--output", str(analysis_output),
+        "--table-output", str(table_output),
+        "--models", *analysis_models,
+        "--proportions", *(str(proportion) for proportion in proportions),
+        "--seeds", *(str(seed) for seed in seeds),
     ]
     if args.with_lightgcnpp:
         analysis_cmd.append("--include-lightgcnpp")
@@ -254,7 +266,7 @@ def main() -> None:
     print(f"OS: {platform.system()} {platform.release()}")
     print(f"Python: {platform.python_version()}")
     print(f"Started: {datetime.now(timezone.utc).isoformat()}")
-    print(f"Results: docs/analysis.json, docs/final-tables.md")
+    print(f"Results: {analysis_output}, {table_output}")
     print(f"Rankings: runs/corrected/exports/")
 
 
